@@ -181,7 +181,8 @@ figcaption{padding:var(--s2) var(--s3);font-size:var(--fs-xs);color:var(--mute);
 .pn a.nx{text-align:end}
 /* footer */
 footer{border-top:1px solid var(--line);padding-block:var(--s5);font-size:var(--fs-xs);color:var(--mute);background:var(--soft)}
-.fw{display:flex;align-items:center;gap:var(--s3)}
+.fw{display:flex;align-items:center;justify-content:space-between;gap:var(--s4)}
+.fw .flogo{height:30px;width:auto;opacity:.55}
 .fw img{height:36px;width:auto;flex:none}
 .fw div{display:grid;gap:2px;line-height:1.5}
 .fw b{font:600 14px "Readex Pro",sans-serif;color:var(--ink)}
@@ -300,7 +301,7 @@ body.locked{overflow:hidden}
  <div class="wrap pn" id="pn"></div>
 </div>
 
-<footer><div class="wrap fw"><div><b>عبدالرحمن شداد البشري</b><span>معلم لغة عربية</span><a class="em" dir="ltr" href="mailto:t169039@rb.moe.gov.sa">t169039@rb.moe.gov.sa</a><span>آخر تحديث: نوفمبر 2026م</span></div></div></footer>
+<footer><div class="wrap fw"><div><b>عبدالرحمن شداد البشري</b><span>معلم لغة عربية</span><a class="em" dir="ltr" href="mailto:t169039@rb.moe.gov.sa">t169039@rb.moe.gov.sa</a><span>آخر تحديث: نوفمبر 2026م</span></div><img class="flogo" src="img/logo-green.png" alt="" aria-hidden="true"></div></footer>
 
 <dialog id="lb"><button class="x" type="button" aria-label="إغلاق">✕</button><button class="pv" type="button" aria-label="السابق"><svg><use href="#i-r"/></svg></button><img id="lbi" alt=""><button class="nx2" type="button" aria-label="التالي"><svg><use href="#i-l"/></svg></button><p id="lbc"></p></dialog>
 
@@ -505,14 +506,14 @@ document.getElementById("gf").addEventListener("submit",async e=>{e.preventDefau
  if(await sha(v)===H){try{sessionStorage.setItem("pf-ok",H)}catch(_){}open_()}else{document.getElementById("ge").textContent="كلمة المرور غير صحيحة"}});
 
 const S=[
- ["identity","i-id","الهوية المهنية","من أنا، ومسيرتي، وما أؤمن به في التعليم"],
- ["awards","i-award","الإنجازات والتميز","اعتمادات مهنية نوعية من مايكروسوفت"],
- ["innovation","i-screen","الابتكار والإنتاج","منصة ومقاطع ومسابقات من إعدادي"],
- ["impact","i-chart","الأثر التعليمي","ما تغيّر عند طلابي بالأرقام"],
- ["teaching","i-book","الممارسات التدريسية","استراتيجيات تجعل الطالب محور الحصة"],
- ["initiatives","i-hand","المبادرات والمشاركات","مبادرات ومشاركات وشراكة مع أولياء الأمور"],
- ["growth","i-cap","التأهيل والتطوير","المؤهل والرخصة والبرامج التدريبية"],
- ["future","i-target","التطلعات المستقبلية","وقفة مع الذات وخطة للعام القادم"]];
+ ["identity","i-id","الهوية المهنية","مسيرتي ورؤيتي التعليمية"],
+ ["awards","i-award","الإنجازات والتميز","الاعتمادات والإنجازات المهنية"],
+ ["innovation","i-screen","الابتكار والإنتاج","منتجات ومشروعات تعليمية"],
+ ["impact","i-chart","الأثر التعليمي","مؤشرات الأداء ونواتج التعلم"],
+ ["teaching","i-book","الممارسات التدريسية","استراتيجيات التعلم والتقويم"],
+ ["initiatives","i-hand","المبادرات والمشاركات","المبادرات والشراكات المجتمعية"],
+ ["growth","i-cap","التأهيل والتطوير","المؤهلات والتطوير المهني"],
+ ["future","i-target","التطلعات المستقبلية","التأمل الذاتي وخطة التطوير"]];
 const no=i=>String(i+1).padStart(2,"0");
 
 document.getElementById("tiles").insertAdjacentHTML("beforeend",S.map((s,i)=>`<a class="tile rv" href="#${s[0]}"><span class="tt"><span class="ic"><svg><use href="#${s[1]}"/></svg></span><span class="go" aria-hidden="true"><svg><use href="#i-l"/></svg></span></span><span class="no">${no(i)}</span><h3>${s[2]}</h3><p>${s[3]}</p></a>`).join(""));
