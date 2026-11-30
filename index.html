@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.png">
 <title>ملف الإنجاز – عبدالرحمن البشري</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,8 +35,10 @@ button{font:inherit}
 @keyframes drift{to{transform:translate(4%,-3%) scale(1.06)}}
 .htop{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px;flex-wrap:wrap}
 .htop .moe{height:50px;width:auto;filter:brightness(0) invert(1);opacity:.92}
-.htop small{font-size:13px;color:#cfe7e2;line-height:1.6}
-.hbody{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center;padding-block:clamp(26px,5vw,60px) clamp(22px,4vw,44px)}
+.htop .me{height:50px;width:auto}
+.hero .wrap{position:relative}
+.wm{position:absolute;left:max(2vw,0px);top:50%;transform:translateY(-46%);height:min(78%,440px);width:auto;opacity:.09;pointer-events:none;z-index:-1}
+.hbody{position:relative;display:grid;grid-template-columns:minmax(0,1fr);max-width:760px;gap:clamp(18px,3vw,36px);align-items:center;padding-block:clamp(26px,5vw,60px) clamp(22px,4vw,44px)}
 .mark{width:clamp(96px,13vw,150px);aspect-ratio:1;border-radius:28px;background:#ffffff14;border:1px solid #ffffff30;backdrop-filter:blur(8px);display:grid;place-items:center;overflow:hidden}
 .mark img{width:78%;height:78%;object-fit:contain}
 .mark b{font:700 clamp(48px,7vw,76px)/1 "Readex Pro";color:#fff}
@@ -66,6 +69,8 @@ button{font:inherit}
 .back svg{width:18px;height:18px}
 .dots{display:flex;gap:6px;margin-inline-start:auto;overflow-x:auto;scrollbar-width:none}
 .dots a{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font:600 13px "Readex Pro";color:var(--mute);text-decoration:none;border:1px solid var(--line)}
+.cme{flex:none;display:grid;place-items:center;width:44px;height:44px}
+.cme img{height:34px;width:auto}
 .dots a.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 .chead{background:linear-gradient(180deg,var(--soft),#fff);border-bottom:1px solid var(--line)}
 .chead .wrap{display:flex;align-items:center;gap:16px;padding-block:clamp(24px,4vw,44px)}
@@ -148,7 +153,9 @@ figcaption{padding:9px 12px;font-size:14px;color:var(--mute);line-height:1.6}
 .pn small{color:var(--mute);font-size:13px}
 .pn b{font-family:"Readex Pro";font-weight:600}
 .pn a.nx{text-align:end}
-footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding-block:22px;font-size:14px;color:var(--mute)}
+.fw{display:flex;align-items:center;gap:12px}
+.fw img{height:34px;width:auto;flex:none}
 .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
 .rv.in{opacity:1;transform:none}
 dialog{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh}
@@ -164,7 +171,9 @@ dialog p{position:fixed;bottom:14px;inset-inline:0;text-align:center;color:#fff;
 #gate{position:fixed;inset:0;z-index:50;background:#082f2a;color:#fff;display:grid;place-items:center;padding:24px;isolation:isolate;overflow:hidden}
 #gate::before{content:"";position:absolute;inset:-20%;z-index:-1;background:radial-gradient(40% 50% at 80% 20%,#12a5a0aa,transparent 70%),radial-gradient(45% 55% at 15% 85%,#0f6b5ccc,transparent 70%)}
 #gate form{width:min(360px,100%);text-align:center}
-#gate .moe{height:58px;margin:0 auto 18px;filter:brightness(0) invert(1)}
+.glogos{display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:18px}
+.glogos img{height:56px;width:auto}
+#gate .moe{filter:brightness(0) invert(1)}
 #gate h2{font-size:22px;margin-bottom:6px}
 #gate p{color:#cfe7e2;font-size:15px;margin:0 0 18px}
 #gate input{width:100%;font:16px "IBM Plex Sans Arabic",sans-serif;padding:12px 14px;border:1.5px solid #ffffff40;border-radius:14px;background:#ffffff14;color:#fff;text-align:center}
@@ -174,13 +183,13 @@ dialog p{position:fixed;bottom:14px;inset-inline:0;text-align:center;color:#fff;
 #gate .err{color:#ffd2cc;font-size:14px;min-height:22px;margin-top:8px}
 body.locked{overflow:hidden}
 @media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.career{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.hbody{grid-template-columns:minmax(0,1fr)}.tile{min-height:0}.badges{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vids{grid-template-columns:minmax(0,1fr);max-width:340px;margin-inline:auto}.ba div{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding:8px 10px}.track figure{flex-basis:78%}.track figure.w{flex-basis:88%}.pn{grid-template-columns:minmax(0,1fr)}.dots{display:none}}
+@media(max-width:600px){.wm{height:60%;top:auto;bottom:8%;transform:none;opacity:.07}.htop .me,.htop .moe{height:42px}.tile{min-height:0}.badges{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vids{grid-template-columns:minmax(0,1fr);max-width:340px;margin-inline:auto}.ba div{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding:8px 10px}.track figure{flex-basis:78%}.track figure.w{flex-basis:88%}.pn{grid-template-columns:minmax(0,1fr)}.dots{display:none}}
 @media(max-width:380px){.tiles{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero::before{animation:none}.view.on{animation:none}.rv{opacity:1;transform:none;transition:none}.ba i{transition:none}}
 </style>
 </head>
 <body class="locked">
-<div id="gate"><form id="gf" autocomplete="off"><img class="moe" src="img/moe.png" alt="وزارة التعليم"><h2>ملف الإنجاز المهني</h2><p>عبدالرحمن شداد البشري<br>أدخل كلمة المرور لعرض الملف</p><input id="gp" type="password" aria-label="كلمة المرور" placeholder="كلمة المرور"><button type="submit">دخول</button><div class="err" id="ge"></div></form></div>
+<div id="gate"><form id="gf" autocomplete="off"><div class="glogos"><img class="moe" src="img/moe.png" alt="وزارة التعليم"><img src="img/logo-white.png" alt="شعار عبدالرحمن البشري"></div><h2>ملف الإنجاز المهني</h2><p>عبدالرحمن شداد البشري<br>أدخل كلمة المرور لعرض الملف</p><input id="gp" type="password" aria-label="كلمة المرور" placeholder="كلمة المرور"><button type="submit">دخول</button><div class="err" id="ge"></div></form></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <symbol id="i-id" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M7.5 17.5c1-2 2.6-3 4.5-3s3.5 1 4.5 3"/></symbol>
@@ -201,9 +210,9 @@ body.locked{overflow:hidden}
 <div class="view" id="v-home">
  <header class="hero">
   <div class="wrap">
-   <div class="htop"><img class="moe" src="img/moe.png" alt="وزارة التعليم"><small>الإدارة العامة للتعليم بمنطقة الرياض – قطاع تعليم شقراء<br>ابتدائية الإمام عاصم لتحفيظ القرآن الكريم</small></div>
+   <div class="htop"><img class="moe" src="img/moe.png" alt="وزارة التعليم"><img class="me" src="img/logo-white.png" alt="شعار عبدالرحمن البشري"></div>
+   <img class="wm" src="img/logo-white.png" alt="" aria-hidden="true">
    <div class="hbody">
-    <div class="mark" id="mark"><b>ع</b></div>
     <div>
      <span class="kick">ملف الإنجاز المهني · 1448هـ</span>
      <h1>عبدالرحمن شداد البشري</h1>
@@ -224,13 +233,13 @@ body.locked{overflow:hidden}
 
 <!-- CHAPTER SHELL -->
 <div class="view" id="v-ch">
- <div class="cbar"><div class="wrap"><a class="back" href="#home"><svg><use href="#i-home"/></svg>الرئيسية</a><div class="dots" id="dots"></div></div></div>
+ <div class="cbar"><div class="wrap"><a class="back" href="#home"><svg><use href="#i-home"/></svg>الرئيسية</a><div class="dots" id="dots"></div><a href="#home" class="cme" aria-label="الرئيسية"><img src="img/logo-green.png" alt="شعار عبدالرحمن البشري"></a></div></div>
  <div class="chead"><div class="wrap"><div class="ic"><svg id="chIc"><use href="#i-id"/></svg></div><div><small id="chNo"></small><h2 id="chT"></h2><p id="chS"></p></div></div></div>
  <div class="wrap cbody" id="chBody"></div>
  <div class="wrap pn" id="pn"></div>
 </div>
 
-<footer><div class="wrap">عبدالرحمن شداد البشري – معلم لغة عربية، ابتدائية الإمام عاصم لتحفيظ القرآن الكريم، قطاع تعليم شقراء · البريد الوزاري: <span dir="ltr">t169039@rb.moe.gov.sa</span> · آخر تحديث: نوفمبر 2026م</div></footer>
+<footer><div class="wrap fw"><img src="img/logo-green.png" alt="" aria-hidden="true"><div>عبدالرحمن شداد البشري – معلم لغة عربية · البريد الوزاري: <span dir="ltr">t169039@rb.moe.gov.sa</span> · آخر تحديث: نوفمبر 2026م</div></div></footer>
 
 <dialog id="lb"><button class="x" type="button" aria-label="إغلاق">✕</button><button class="pv" type="button" aria-label="السابق"><svg><use href="#i-r"/></svg></button><img id="lbi" alt=""><button class="nx2" type="button" aria-label="التالي"><svg><use href="#i-l"/></svg></button><p id="lbc"></p></dialog>
 
@@ -448,8 +457,6 @@ const no=i=>String(i+1).padStart(2,"0");
 document.getElementById("tiles").insertAdjacentHTML("beforeend",S.map((s,i)=>`<a class="tile rv" href="#${s[0]}"><span class="no">${no(i)}</span><span class="ic"><svg><use href="#${s[1]}"/></svg></span><h3>${s[2]}</h3><p>${s[3]}</p><i>افتح القسم ←</i></a>`).join(""));
 document.getElementById("dots").innerHTML=S.map((s,i)=>`<a href="#${s[0]}" title="${s[2]}">${no(i)}</a>`).join("");
 
-// logo if present
-const lg=new Image();lg.onload=()=>{const m=document.getElementById("mark");m.innerHTML="";lg.alt="شعار عبدالرحمن البشري";m.appendChild(lg)};lg.src="img/logo.png";
 
 // counters
 const count=()=>document.querySelectorAll("[data-to]").forEach(b=>{const to=+b.dataset.to,d=+(b.dataset.d||0),suf=b.dataset.suf||"";
