@@ -116,6 +116,7 @@ h3.t{font-size:18px;margin:var(--s8) 0 var(--s3);display:flex;align-items:center
 h3.t::before{content:"";flex:none;width:4px;height:18px;border-radius:2px;background:var(--grad)}
 .cbody>h3.t:first-child,.two>div>h3.t:first-child,.bio>h3.t:first-child{margin-top:0}
 .two{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s6);align-items:start}
+.cbody>.two:not(:first-child){margin-top:var(--s10)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:var(--s3)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s4);transition:border-color .2s}
 .card:hover{border-color:var(--line2)}
@@ -195,7 +196,7 @@ figcaption{padding:var(--s2) var(--s3);font-size:var(--fs-xs);color:var(--mute);
 .ba i{display:block;height:32px;border-radius:var(--r-sm);background:var(--line);font:600 15px/32px "Thmanyah",sans-serif;padding-inline:var(--s3);font-style:normal;text-align:end;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1);font-variant-numeric:tabular-nums;color:var(--ink2)}
 .ba i.up{background:var(--grad);color:#fff}
 .note{font-size:var(--fs-xs);color:var(--mute)}
-.pn{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s3);padding-block:var(--s2) var(--s10)}
+.pn{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s3);padding-block:var(--s8) var(--s10);margin-top:var(--s4);border-top:1px solid var(--line)}
 .pn a{display:flex;flex-direction:column;gap:2px;padding:var(--s4);border:1px solid var(--line);border-radius:var(--r-md);text-decoration:none;transition:border-color .2s}
 .pn a:hover{border-color:var(--acc)}
 .pn small{color:var(--mute);font-size:var(--fs-xs)}
