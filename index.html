@@ -173,6 +173,13 @@ figcaption{padding:var(--s2) var(--s3);font-size:var(--fs-xs);color:var(--mute);
 .dsg figcaption{flex:1}
 .dsg .btns{margin:0;padding:0 var(--s3) var(--s3)}
 .dsg .btn{width:100%;justify-content:center}
+.docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
+.docs figure{margin:0;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.docs img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;display:block;cursor:zoom-in;background:var(--soft);border-bottom:1px solid var(--line)}
+.docs figcaption{flex:1;color:var(--ink);font-weight:600}
+.docs figcaption small{display:block;color:var(--mute);font-weight:400;margin-top:2px}
+.docs .btns{margin:0;padding:0 var(--s3) var(--s3)}
+.docs .btn{width:100%;justify-content:center;min-height:40px;padding:0 var(--s2)}
 .big{font:600 clamp(40px,6vw,56px)/1.05 "Readex Pro",sans-serif;color:var(--acc);font-variant-numeric:tabular-nums}
 .ba{display:grid;gap:var(--s2);margin:var(--s4) 0}
 .ba div{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s1);font-size:var(--fs-sm)}
@@ -228,6 +235,7 @@ body.locked{overflow:hidden}
  .track figure{flex-basis:46%}.track figure.w{flex-basis:62%}
  .vids{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}
  .dsg{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}
+ .docs{grid-template-columns:repeat(4,minmax(0,1fr))}
  .badges{grid-template-columns:repeat(3,minmax(0,1fr))}
  .pn{grid-template-columns:1fr 1fr}
  .ba div{grid-template-columns:7.5em minmax(0,1fr);align-items:center;gap:var(--s3)}
@@ -403,7 +411,7 @@ body.locked{overflow:hidden}
   <figure><img src="img/design-mushtaqqat.jpg" alt="تصميم درس المشتقات" loading="lazy"><figcaption>الصنف اللغوي – المشتقات: اسم الفاعل واسم المفعول</figcaption><div class="btns"><a class="btn" href="https://drive.google.com/file/d/1IPzoItIMTw2PK8npkAXCma2oAzX1U-8q/view?usp=sharing" target="_blank" rel="noopener">افتح الدرس<svg><use href="#i-out"/></svg></a></div></figure>
  </div>
  <div class="cards rv" style="margin-top:22px">
-  <div class="card"><h4>مسابقة اليوم الوطني الـ96</h4><p>30 سؤالًا تفاعليًّا على السبورة، يتنافس فيها فريقان من طلاب الصف الخامس، ولكل فريق ثلاث وسائل مساعدة.</p></div>
+  <div class="card"><h4>مسابقة اليوم الوطني الـ96</h4><p>30 سؤالًا تفاعليًّا على السبورة، يتنافس فيها فريقان من طلاب الصف الخامس، ولكل فريق ثلاث وسائل مساعدة.</p><div class="btns"><a class="btn o" href="https://claude.ai/artifact/72Ui8SE3LeomMHcskq88eA" target="_blank" rel="noopener">تجربة المسابقة<svg><use href="#i-out"/></svg></a></div></div>
   <div class="card"><h4>توظيف الذكاء الاصطناعي</h4><p>أستعين بأدواته في بناء المنصة والمسابقات والمقاطع، وأراجع المحتوى وأدققه قبل تقديمه للطلاب.</p></div>
   <div class="card"><h4>لوحة «بادلت» لمنتجات الطلاب</h4><p>خرائط ذهنية ومنتجات للطلاب في دروس النحو، مع تعليقي عليها.</p><div class="btns"><a class="btn o" href="https://padlet.com/Abdu1rahman/padlet-wm7ejfbdcpswsrz5" target="_blank" rel="noopener">فتح اللوحة<svg><use href="#i-out"/></svg></a></div></div>
  </div>
@@ -442,7 +450,7 @@ body.locked{overflow:hidden}
  <h3 class="t rv">الشواهد</h3>
  <div class="car rv" data-car><div class="track">
   <figure class="w"><img src="img/honor-cert.jpg" alt="شهادة تكريم" loading="lazy"><figcaption>شهادة تكريم لأحد العشرة الأوائل في لوحة الصدارة</figcaption></figure>
-  <figure class="w"><img src="img/vark.jpg" alt="تقرير أنماط التعلم" loading="lazy"><figcaption>تقرير نتائج استبيان أنماط التعلم</figcaption></figure>
+  <figure class="w"><img src="img/vark.jpg?v=2" alt="تقرير أنماط التعلم" loading="lazy"><figcaption>تقرير نتائج استبيان أنماط التعلم</figcaption></figure>
   <figure><img src="img/padlet-map.jpg" alt="منتج طالب" loading="lazy"><figcaption>منتج طالب مع تغذية راجعة</figcaption></figure>
  </div></div>
 </template>
@@ -451,6 +459,17 @@ body.locked{overflow:hidden}
  <div class="cards rv" id="strats"></div>
  <h3 class="t rv">أساليب التقويم</h3>
  <div class="chips rv"><span>تشخيصي: اختبار قبلي واستبيان أنماط التعلم</span><span>تكويني: أوراق التقويم وملزمة التعلم المتمايز</span><span>ختامي: اختبار الفترة عبر Microsoft Forms</span><span>بالأداء: العروض والمسابقات</span><span>بالمنتج: الخرائط الذهنية</span><span>ذاتي: منصة أبطال القراءة</span></div>
+ <h3 class="t rv">ملفات العمل والتقويم</h3>
+ <p class="note rv" style="margin-top:-6px">ملفات من إعدادي أستخدمها مع طلاب الصف السادس في لغتي الجميلة لعام 1448هـ.</p>
+ <div class="docs rv" data-gal>
+  <figure><img src="img/doc-takwini.jpg" alt="ملزمة التقويم التكويني" loading="lazy"><figcaption>ملزمة التقويم التكويني (أوراق العمل)<span hidden> – </span><small>22 صفحة، ولكل ورقة معيار «إتقاني» للتقويم الذاتي</small></figcaption><div class="btns"><a class="btn o" href="docs/takwini.pdf" target="_blank" rel="noopener">عرض الملف<svg><use href="#i-out"/></svg></a></div></figure>
+  <figure><img src="img/doc-mutamayiz.jpg" alt="ملزمة أنشطة التعلم المتمايز" loading="lazy"><figcaption>ملزمة أنشطة التعلم المتمايز<span hidden> – </span><small>نسخة لكل مجموعة من المجموعات الأربع، بأنشطة حسب أنماط التعلم</small></figcaption><div class="btns"><a class="btn o" href="docs/mutamayiz.pdf" target="_blank" rel="noopener">عرض الملف<svg><use href="#i-out"/></svg></a></div></figure>
+  <figure><img src="img/doc-vark.jpg" alt="استبيان تفضيلات التعلم" loading="lazy"><figcaption>استبيان تفضيلات التعلم (VARK)<span hidden> – </span><small>الاستبيان والاستراتيجيات المقترحة لكل نمط</small></figcaption><div class="btns"><a class="btn o" href="docs/vark.pdf" target="_blank" rel="noopener">عرض الملف<svg><use href="#i-out"/></svg></a></div></figure>
+  <figure><img src="img/doc-mutaba.jpg" alt="سجل المتابعة اليومي" loading="lazy"><figcaption>سجل المتابعة اليومي<span hidden> – </span><small>كشوف أسبوعية للحضور والمشاركة، يُطّلع عليه في المدرسة لاحتوائه على بيانات الطلاب</small></figcaption></figure>
+  <figure><img src="img/doc-mashrou.jpg" alt="مشروع الوحدة الأولى" loading="lazy"><figcaption>مشروع الوحدة الأولى (قدوات ومُثُل عليا)<span hidden> – </span><small>مشروع جماعي من 10 درجات بخطوات تنفيذ واضحة</small></figcaption><div class="btns"><a class="btn o" href="docs/mashrou.pdf" target="_blank" rel="noopener">عرض الملف<svg><use href="#i-out"/></svg></a></div></figure>
+  <figure><img src="img/doc-ughni.jpg" alt="أغني ملف تعلمي" loading="lazy"><figcaption>أُغني ملف تعلمي – الوحدة الأولى<span hidden> – </span><small>نشاط بحثي يُثري به الطالب ملف تعلمه</small></figcaption><div class="btns"><a class="btn o" href="docs/ughni.pdf" target="_blank" rel="noopener">عرض الملف<svg><use href="#i-out"/></svg></a></div></figure>
+  <figure><img src="img/doc-jahriya.jpg" alt="استمارة تقويم القراءة الجهرية" loading="lazy"><figcaption>استمارة تقويم مهارات القراءة الجهرية<span hidden> – </span><small>أداة لقياس مهارات القراءة الجهرية لكل طالب</small></figcaption><div class="btns"><a class="btn o" href="docs/jahriya.pdf" target="_blank" rel="noopener">عرض الملف<svg><use href="#i-out"/></svg></a></div></figure>
+ </div>
  <h3 class="t rv">من داخل الفصل</h3>
  <div class="car rv" data-car><div class="track">
   <figure><img src="img/space-1.jpg" alt="طالبان يعرضان" loading="lazy"><figcaption>طالبان يقدّمان عرضًا عن المجموعة الشمسية لزملائهما</figcaption></figure>
