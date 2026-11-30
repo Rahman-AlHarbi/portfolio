@@ -73,18 +73,18 @@ button{font:inherit}
 /* ---------- tiles ---------- */
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);padding-block:var(--s8) var(--s10)}
 .tiles h2{grid-column:1/-1;font-size:clamp(22px,2.6vw,26px);margin-bottom:var(--s1)}
-.tile{position:relative;display:grid;grid-template-rows:auto auto 1fr;gap:var(--s2);padding:var(--s4);border-radius:var(--r-lg);background:var(--card);border:1px solid var(--line);box-shadow:var(--sh-1);text-decoration:none;transition:border-color .2s,box-shadow .2s,transform .2s;-webkit-tap-highlight-color:transparent}
+.tile{position:relative;display:flex;flex-direction:column;padding:var(--s4);border-radius:var(--r-lg);background:var(--card);border:1px solid var(--line);box-shadow:var(--sh-1);text-decoration:none;transition:border-color .2s,box-shadow .2s,transform .2s;-webkit-tap-highlight-color:transparent}
 .tile:hover{border-color:var(--line2);box-shadow:var(--sh-2)}
 .tile:active{transform:scale(.985)}
-.tile .no{position:absolute;top:var(--s3);left:var(--s4);font:600 24px/1 "Readex Pro",sans-serif;color:rgba(15,107,92,.1);font-variant-numeric:tabular-nums}
+.tt{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--s4)}
+.tile .no{font:600 var(--fs-xs)/1 "Readex Pro",sans-serif;color:var(--acc);font-variant-numeric:tabular-nums;letter-spacing:.04em;margin-bottom:var(--s1)}
 .ic{flex:none;width:42px;height:42px;border-radius:var(--r-md);background:var(--grad);color:#fff;display:grid;place-items:center}
 .ic svg{width:22px;height:22px}
-.tile h3{font-size:var(--fs-h3);line-height:1.35;min-height:2.7em;display:flex;align-items:flex-end;margin-top:var(--s1)}
+.tile h3{font-size:var(--fs-h3);line-height:1.35;margin-bottom:var(--s1)}
 .tile p{margin:0;font-size:var(--fs-sm);color:var(--mute);line-height:1.55}
-.tile .go{position:absolute;bottom:var(--s3);left:var(--s3);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--acc);background:var(--soft);transition:background .2s,color .2s,transform .2s}
+.tile .go{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--acc);background:var(--soft);transition:background .2s,color .2s,transform .2s}
 .tile .go svg{width:16px;height:16px}
 .tile:hover .go{background:var(--acc);color:#fff;transform:translateX(-2px)}
-.tile p{padding-inline-end:28px}
 /* ---------- chapter shell ---------- */
 .cbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .cbar .wrap{display:flex;align-items:center;gap:var(--s2);min-height:56px}
@@ -186,7 +186,7 @@ footer{border-top:1px solid var(--line);padding-block:var(--s5);font-size:var(--
 .fw div{display:grid;gap:2px;line-height:1.5}
 .fw b{font:600 14px "Readex Pro",sans-serif;color:var(--ink)}
 .fw .em{direction:ltr;unicode-bidi:isolate;text-align:end;color:var(--ink2)}
-.fw .em a{text-decoration:none}
+.fw a.em{text-decoration:none;justify-self:start}
 /* reveal */
 .rv{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
 .rv.in{opacity:1;transform:none}
@@ -239,12 +239,12 @@ body.locked{overflow:hidden}
 }
 @media(min-width:1024px){
  .tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4);padding-block:var(--s12)}
- .tile{padding:var(--s5)}.tile h3{min-height:0}
+ .tile{padding:var(--s5)}
  .track figure{flex-basis:31%}.track figure.w{flex-basis:46%}
  .chead .wrap{padding-block:var(--s10)}
  .cbody{padding-block:var(--s10) var(--s8)}
 }
-@media(max-width:339px){.hero h1{white-space:normal}.tiles{grid-template-columns:minmax(0,1fr)}.tile h3{min-height:0}.stat b{font-size:24px}}
+@media(max-width:339px){.hero h1{white-space:normal}.tiles{grid-template-columns:minmax(0,1fr)}.stat b{font-size:24px}}
 @media(hover:none){.tile:hover{box-shadow:var(--sh-1);border-color:var(--line)}.tile:hover .go{background:var(--soft);color:var(--acc);transform:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.view.on{animation:none}.rv{opacity:1;transform:none;transition:none}.ba i{transition:none}.tile,.cta,.btn{transition:none}}
 </style>
@@ -300,7 +300,7 @@ body.locked{overflow:hidden}
  <div class="wrap pn" id="pn"></div>
 </div>
 
-<footer><div class="wrap fw"><div><b>عبدالرحمن شداد البشري</b><span>معلم لغة عربية</span><span class="em" dir="ltr"><bdi>t169039@rb.moe.gov.sa</bdi></span><span>آخر تحديث: نوفمبر 2026م</span></div></div></footer>
+<footer><div class="wrap fw"><div><b>عبدالرحمن شداد البشري</b><span>معلم لغة عربية</span><a class="em" dir="ltr" href="mailto:t169039@rb.moe.gov.sa">t169039@rb.moe.gov.sa</a><span>آخر تحديث: نوفمبر 2026م</span></div></div></footer>
 
 <dialog id="lb"><button class="x" type="button" aria-label="إغلاق">✕</button><button class="pv" type="button" aria-label="السابق"><svg><use href="#i-r"/></svg></button><img id="lbi" alt=""><button class="nx2" type="button" aria-label="التالي"><svg><use href="#i-l"/></svg></button><p id="lbc"></p></dialog>
 
@@ -515,7 +515,7 @@ const S=[
  ["future","i-target","التطلعات المستقبلية","وقفة مع الذات وخطة للعام القادم"]];
 const no=i=>String(i+1).padStart(2,"0");
 
-document.getElementById("tiles").insertAdjacentHTML("beforeend",S.map((s,i)=>`<a class="tile rv" href="#${s[0]}"><span class="no">${no(i)}</span><span class="ic"><svg><use href="#${s[1]}"/></svg></span><h3>${s[2]}</h3><p>${s[3]}</p><span class="go" aria-hidden="true"><svg><use href="#i-l"/></svg></span></a>`).join(""));
+document.getElementById("tiles").insertAdjacentHTML("beforeend",S.map((s,i)=>`<a class="tile rv" href="#${s[0]}"><span class="tt"><span class="ic"><svg><use href="#${s[1]}"/></svg></span><span class="go" aria-hidden="true"><svg><use href="#i-l"/></svg></span></span><span class="no">${no(i)}</span><h3>${s[2]}</h3><p>${s[3]}</p></a>`).join(""));
 document.getElementById("dots").innerHTML=S.map((s,i)=>`<a href="#${s[0]}" title="${s[2]}">${no(i)}</a>`).join("");
 
 
