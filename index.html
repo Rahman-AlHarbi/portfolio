@@ -8,16 +8,20 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="theme-color" content="#2a2927">
 <title>ملف الإنجاز – عبدالرحمن البشري</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/thmanyah-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/thmanyah-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* VOICE quiet, premium, editorial: a teacher's portfolio for school leaders and external evaluators
    IDEA a well-bound dossier: dark green cover band, then calm white chapters with one clear focal element each
    PICTURE the cover band with name, logos and four key figures; chapter tiles as an even index grid
    COLOUR brand palette: charcoal #2a2927 band, gold #977f53 (text #7f6943), light gold #cdb88e on dark, ink #1c1b19, warm pale #f7f5f1
-   TYPE existing: Readex Pro for titles and figures, IBM Plex Sans Arabic for text
+   TYPE Thmanyah (ثمانية) throughout, self-hosted in fonts/ (300 400 500 700 900)
    LAYOUT mobile first: band, 2x2 figures, 2-column tiles; desktop: content capped at 1120px, 4-column tiles, chapters in two columns */
+@font-face{font-family:"Thmanyah";font-weight:300;font-style:normal;font-display:swap;src:url(fonts/thmanyah-300.woff2) format("woff2")}
+@font-face{font-family:"Thmanyah";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/thmanyah-400.woff2) format("woff2")}
+@font-face{font-family:"Thmanyah";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/thmanyah-500.woff2) format("woff2")}
+@font-face{font-family:"Thmanyah";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/thmanyah-700.woff2) format("woff2")}
+@font-face{font-family:"Thmanyah";font-weight:900;font-style:normal;font-display:swap;src:url(fonts/thmanyah-900.woff2) format("woff2")}
 :root{
  color-scheme:light;
  --bg:#ffffff;--ink:#1c1b19;--ink2:#3a3835;--mute:#6e6a63;--acc:#7f6943;--acc-d:#695634;--gold:#977f53;--gold-l:#cdb88e;--cy:#b79e6e;--band:#2a2927;--band2:#383735;
@@ -32,8 +36,8 @@
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs-body)/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4{margin:0;line-height:1.3;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:600;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs-body)/1.7 "Thmanyah",Tahoma,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;line-height:1.3;font-family:"Thmanyah",sans-serif;font-weight:600;text-wrap:balance}
 p{text-wrap:pretty}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -61,7 +65,7 @@ button{font:inherit}
 .av{flex:none;width:60px;height:60px;border-radius:50%;object-fit:cover;object-position:50% 14%;border:2px solid rgba(255,255,255,.85);background:#d9d2c3}
 .kick{display:inline-block;font-size:var(--fs-xs);font-weight:600;color:var(--on-band2);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:2px var(--s3)}
 .hero h1{font-size:clamp(23px,6.6vw,52px);white-space:nowrap;line-height:1.15;letter-spacing:-.005em;margin:var(--s3) 0 var(--s2)}
-.role{display:block;font:600 clamp(16px,1.9vw,19px)/1.4 "Readex Pro",sans-serif;color:var(--gold-l);margin-bottom:var(--s2)}
+.role{display:block;font:600 clamp(16px,1.9vw,19px)/1.4 "Thmanyah",sans-serif;color:var(--gold-l);margin-bottom:var(--s2)}
 .bio-l{margin:0;color:var(--on-band2);max-width:36em;font-size:clamp(15px,1.6vw,17px);line-height:1.75}
 .cta{display:inline-flex;align-items:center;gap:var(--s2);margin-top:var(--s4);min-height:42px;padding:0 var(--s4);border-radius:var(--r-md);background:#fff;color:var(--acc);font-weight:700;font-size:15px;text-decoration:none;transition:background .2s,transform .2s}
 .cta svg{width:16px;height:16px}
@@ -72,7 +76,7 @@ button{font:inherit}
 .hlc:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.24)}
 .hlc .ms{width:40px;height:40px}
 .hlc .bk{width:40px;height:40px;color:var(--gold-l)}
-.hlc b{font:600 clamp(17px,2.2vw,22px)/1.3 "Readex Pro",sans-serif}
+.hlc b{font:600 clamp(17px,2.2vw,22px)/1.3 "Thmanyah",sans-serif}
 .hlc span{font-size:var(--fs-xs);color:var(--on-band2)}
 /* ---------- tiles ---------- */
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);padding-block:var(--s8) var(--s10)}
@@ -81,7 +85,7 @@ button{font:inherit}
 .tile:hover{border-color:var(--line2);box-shadow:var(--sh-2)}
 .tile:active{transform:scale(.985)}
 .tt{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--s4)}
-.tile .no{font:600 var(--fs-xs)/1 "Readex Pro",sans-serif;color:var(--acc);font-variant-numeric:tabular-nums;letter-spacing:.04em;margin-bottom:var(--s1)}
+.tile .no{font:600 var(--fs-xs)/1 "Thmanyah",sans-serif;color:var(--acc);font-variant-numeric:tabular-nums;letter-spacing:.04em;margin-bottom:var(--s1)}
 .ic{flex:none;width:42px;height:42px;border-radius:var(--r-md);background:var(--grad);color:#fff;display:grid;place-items:center}
 .ic svg{width:22px;height:22px}
 .tile h3{font-size:var(--fs-h3);line-height:1.35;margin-bottom:var(--s1)}
@@ -95,7 +99,7 @@ button{font:inherit}
 .back{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 var(--s3);border-radius:var(--r-sm);background:var(--soft);text-decoration:none;font-weight:600;font-size:var(--fs-sm)}
 .back svg{width:18px;height:18px}
 .dots{display:flex;gap:6px;margin-inline-start:auto;overflow-x:auto;scrollbar-width:none}
-.dots a{flex:none;width:32px;height:32px;border-radius:var(--r-sm);display:grid;place-items:center;font:600 12.5px "Readex Pro",sans-serif;color:var(--mute);text-decoration:none;border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.dots a{flex:none;width:32px;height:32px;border-radius:var(--r-sm);display:grid;place-items:center;font:600 12.5px "Thmanyah",sans-serif;color:var(--mute);text-decoration:none;border:1px solid var(--line);font-variant-numeric:tabular-nums}
 .dots a:hover{border-color:var(--line2);color:var(--ink)}
 .dots a.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 .cme{flex:none;display:grid;place-items:center;width:40px;height:40px}
@@ -104,7 +108,7 @@ button{font:inherit}
 .chead .wrap{display:flex;align-items:center;gap:var(--s4);padding-block:var(--s8)}
 .chead .ic{width:52px;height:52px;border-radius:var(--r-md)}
 .chead .ic svg{width:26px;height:26px}
-.chead small{display:block;color:var(--acc);font:600 var(--fs-xs) "Readex Pro",sans-serif;font-variant-numeric:tabular-nums}
+.chead small{display:block;color:var(--acc);font:600 var(--fs-xs) "Thmanyah",sans-serif;font-variant-numeric:tabular-nums}
 .chead h2{font-size:var(--fs-h2)}
 .chead p{margin:2px 0 0;color:var(--mute);font-size:var(--fs-sm)}
 .cbody{padding-block:var(--s8) var(--s6)}
@@ -127,7 +131,7 @@ h3.t::before{content:"";flex:none;width:4px;height:18px;border-radius:2px;backgr
 .career{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s3)}
 .job{border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s4);background:var(--card)}
 .job.now{border-color:rgba(127,105,67,.45);box-shadow:inset 0 3px 0 var(--acc)}
-.job small{color:var(--acc);font:600 var(--fs-xs) "Readex Pro",sans-serif;white-space:nowrap}
+.job small{color:var(--acc);font:600 var(--fs-xs) "Thmanyah",sans-serif;white-space:nowrap}
 .job h4{font-size:16px;margin:2px 0 var(--s2)}
 .job ul{margin:0;padding-inline-start:18px;font-size:var(--fs-sm);color:var(--mute)}
 ol.ph{margin:0;padding-inline-start:22px;color:var(--ink2)}
@@ -185,22 +189,22 @@ figcaption{padding:var(--s2) var(--s3);font-size:var(--fs-xs);color:var(--mute);
 .docs figcaption small{display:block;color:var(--mute);font-weight:400;margin-top:2px}
 .docs .btns{margin:0;padding:0 var(--s3) var(--s3)}
 .docs .btn{width:100%;justify-content:center;min-height:40px;padding:0 var(--s2)}
-.big{font:600 clamp(40px,6vw,56px)/1.05 "Readex Pro",sans-serif;color:var(--acc);font-variant-numeric:tabular-nums}
+.big{font:600 clamp(40px,6vw,56px)/1.05 "Thmanyah",sans-serif;color:var(--acc);font-variant-numeric:tabular-nums}
 .ba{display:grid;gap:var(--s2);margin:var(--s4) 0}
 .ba div{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s1);font-size:var(--fs-sm)}
-.ba i{display:block;height:32px;border-radius:var(--r-sm);background:var(--line);font:600 15px/32px "Readex Pro",sans-serif;padding-inline:var(--s3);font-style:normal;text-align:end;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1);font-variant-numeric:tabular-nums;color:var(--ink2)}
+.ba i{display:block;height:32px;border-radius:var(--r-sm);background:var(--line);font:600 15px/32px "Thmanyah",sans-serif;padding-inline:var(--s3);font-style:normal;text-align:end;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1);font-variant-numeric:tabular-nums;color:var(--ink2)}
 .ba i.up{background:var(--grad);color:#fff}
 .note{font-size:var(--fs-xs);color:var(--mute)}
 .pn{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s3);padding-block:var(--s2) var(--s10)}
 .pn a{display:flex;flex-direction:column;gap:2px;padding:var(--s4);border:1px solid var(--line);border-radius:var(--r-md);text-decoration:none;transition:border-color .2s}
 .pn a:hover{border-color:var(--acc)}
 .pn small{color:var(--mute);font-size:var(--fs-xs)}
-.pn b{font-family:"Readex Pro",sans-serif;font-weight:600}
+.pn b{font-family:"Thmanyah",sans-serif;font-weight:600}
 .pn a.nx{text-align:end}
 .spec{display:flex;align-items:center;gap:var(--s4);padding:var(--s4) var(--s5);margin-bottom:var(--s4);background:var(--soft);border:1px solid var(--line);border-radius:var(--r-md)}
 .spec img{height:56px;width:auto;flex:none}
 .spec small{display:block;font-size:var(--fs-xs);color:var(--mute)}
-.spec b{display:block;font:600 clamp(19px,2vw,22px)/1.3 "Readex Pro",sans-serif;color:var(--acc)}
+.spec b{display:block;font:600 clamp(19px,2vw,22px)/1.3 "Thmanyah",sans-serif;color:var(--acc)}
 /* footer */
 footer{border-top:1px solid var(--line);padding:var(--s6) 0 calc(var(--s6) + env(safe-area-inset-bottom));background:var(--soft)}
 .fw{display:flex;justify-content:center}
@@ -229,13 +233,13 @@ dialog p{position:fixed;bottom:16px;inset-inline:0;text-align:center;color:#fff;
 .gorn::before,.gorn::after{content:"";width:46px;height:1px;background:linear-gradient(90deg,transparent,currentColor)}
 .gorn::after{transform:scaleX(-1)}
 .gorn i{width:6px;height:6px;background:currentColor;transform:rotate(45deg)}
-#gate .gk{display:block;font:500 12px "Readex Pro",sans-serif;letter-spacing:.08em;color:var(--gold-l);margin-bottom:var(--s2)}
+#gate .gk{display:block;font:500 13px "Thmanyah",sans-serif;color:var(--gold-l);margin-bottom:var(--s2)}
 #gate h2{font-size:26px;margin-bottom:var(--s2);color:#fff}
 #gate .gn{color:#d9d4ca;font-size:15px;margin:0 0 var(--s8)}
-#gate input{width:100%;font:16px "IBM Plex Sans Arabic",sans-serif;padding:13px 14px;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:rgba(255,255,255,.04);color:#fff;text-align:center;transition:border-color .2s,background .2s}
+#gate input{width:100%;font:16px "Thmanyah",sans-serif;padding:13px 14px;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:rgba(255,255,255,.04);color:#fff;text-align:center;transition:border-color .2s,background .2s}
 #gate input::placeholder{color:#9d978c}
 #gate input:focus{outline:none;border-color:var(--gold);background:rgba(255,255,255,.06)}
-#gate button{width:100%;margin-top:var(--s3);min-height:48px;border:0;border-radius:12px;background:linear-gradient(135deg,#a88f62,#8a7249);color:#fff;font:600 16px "Readex Pro",sans-serif;cursor:pointer;box-shadow:0 8px 24px -10px rgba(151,127,83,.7);transition:filter .2s}
+#gate button{width:100%;margin-top:var(--s3);min-height:48px;border:0;border-radius:12px;background:linear-gradient(135deg,#a88f62,#8a7249);color:#fff;font:600 16px "Thmanyah",sans-serif;cursor:pointer;box-shadow:0 8px 24px -10px rgba(151,127,83,.7);transition:filter .2s}
 #gate button:hover{filter:brightness(1.08)}
 #gate .err{color:#f2c2b8;font-size:var(--fs-sm);min-height:22px;margin-top:var(--s3)}
 #gate .gs{position:absolute;bottom:calc(30px + env(safe-area-inset-bottom));inset-inline:0;text-align:center;font-size:12px;color:#8f897f}
