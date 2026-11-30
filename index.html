@@ -7,270 +7,344 @@
 <title>ملف الإنجاز – عبدالرحمن البشري</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE formal, calm, confident: a teacher's portfolio for his principal and supervisor
-   IDEA a clean official dossier: white paper, one green ink, numbered chapters each with its own small line icon
-   PICTURE the earned badges and certificates shown large; the career as three dated school cards
-   COLOUR white ground, ink #16191d, ministry green #0f6b5c as the single accent, soft grey #f4f6f6 panels
-   TYPE IBM Plex Sans Arabic throughout, weights carry the hierarchy
-   LAYOUT logo bar, name and figures, career cards; sticky chapter row; chapters as plain bands, text beside its evidence; one column under 700px */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1213);--ink:light-dark(#16191d,#e9eded);--mute:light-dark(#5d6566,#a3adad);--acc:light-dark(#0f6b5c,#4cc2a8);--soft:light-dark(#f4f6f6,#171c1d);--line:light-dark(#e3e8e8,#283031);--card:light-dark(#ffffff,#141819)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE modern and technical, still formal: a teacher who builds digital learning, shown to his supervisor
+   IDEA a product launch site for one teacher: a home screen of eight chapter tiles, each opening its own page
+   PICTURE the hero mesh of ministry greens behind a fine grid, the personal logo, and live counters climbing to their value
+   COLOUR white ground, ink #0d1b24, ministry green #0f6b5c leading, cyan #12a5a0 as the light in the mesh, pale #f3f7f6 panels
+   TYPE Readex Pro for titles and numbers, IBM Plex Sans Arabic for text
+   LAYOUT home: hero band then tile grid; chapter: slim top bar, title band, content columns, swipe galleries, prev/next; one column on phones */
+:root{color-scheme:light;--bg:#ffffff;--ink:#0d1b24;--mute:#5a6872;--acc:#0f6b5c;--cy:#12a5a0;--soft:#f3f7f6;--line:#e2e9e8;--card:#ffffff;--sh:0 1px 2px #0d1b240d,0 8px 24px #0d1b2410}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.8 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
-h1,h2,h3,h4{margin:0;line-height:1.3;font-weight:700}
+h1,h2,h3,h4{margin:0;line-height:1.3;font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;font-weight:600}
 img{max-width:100%;display:block}
 a{color:inherit}
+button{font:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding-inline:max(5vw,16px)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.bar .logo{height:56px;width:auto}
-.bar .org{font-size:13.5px;color:var(--mute);line-height:1.7}
-.hero{padding-block:clamp(28px,5vw,56px) clamp(20px,3vw,32px)}
-.kick{color:var(--acc);font-weight:600;font-size:15px}
-.hero h1{font-size:clamp(34px,5.6vw,56px);margin:6px 0 10px}
-.hero p{margin:0;max-width:44em;color:var(--mute);font-size:clamp(16px,1.8vw,18.5px)}
-.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
-.fig{background:var(--soft);border-radius:14px;padding:16px 18px}
-.fig b{display:block;font-size:clamp(24px,3.2vw,34px);line-height:1.15;color:var(--acc);white-space:nowrap}
-.fig span{font-size:14px;color:var(--mute)}
-.career{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.job{border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.job.now{border-color:var(--acc);box-shadow:inset 0 3px 0 var(--acc)}
-.job small{color:var(--acc);font-weight:700;font-size:14px;white-space:nowrap}
-.job h3{font-size:17px;margin:2px 0 8px}
-.job ul{margin:0;padding-inline-start:18px;font-size:14.5px;color:var(--mute)}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--line)}
-nav .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
-nav a{flex:none;display:flex;align-items:center;gap:6px;text-decoration:none;padding:10px;font-size:14.5px;color:var(--mute);border-bottom:2px solid transparent;white-space:nowrap;min-height:44px}
-nav a svg{width:18px;height:18px}
-nav a:hover,nav a.on{color:var(--acc);border-color:var(--acc)}
-section{padding-block:clamp(36px,5vw,64px)}
-section+section{border-top:1px solid var(--line)}
-.sh{display:flex;align-items:center;gap:14px;margin-bottom:22px}
-.ic{flex:none;width:52px;height:52px;border-radius:14px;background:var(--soft);display:grid;place-items:center;color:var(--acc)}
-.ic svg{width:28px;height:28px}
-.sh small{display:block;color:var(--acc);font-weight:700;font-size:14px}
-.sh h2{font-size:clamp(24px,3vw,32px)}
-.lead{color:var(--mute);margin:-8px 0 22px;max-width:52em}
-h3.t{font-size:18px;margin:28px 0 12px;display:flex;align-items:center;gap:8px}
-h3.t::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--acc)}
+.view{display:none}
+.view.on{display:block;animation:in .45s ease both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* hero */
+.hero{position:relative;overflow:hidden;background:#082f2a;color:#fff;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-20%;z-index:-2;background:radial-gradient(40% 50% at 80% 20%,#12a5a0aa,transparent 70%),radial-gradient(45% 55% at 15% 85%,#0f6b5ccc,transparent 70%),radial-gradient(30% 40% at 55% 60%,#1d8f6e88,transparent 70%);animation:drift 18s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#ffffff10 1px,transparent 1px),linear-gradient(90deg,#ffffff10 1px,transparent 1px);background-size:40px 40px;mask-image:linear-gradient(180deg,#000 40%,transparent)}
+@keyframes drift{to{transform:translate(4%,-3%) scale(1.06)}}
+.htop{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px;flex-wrap:wrap}
+.htop .moe{height:50px;width:auto;filter:brightness(0) invert(1);opacity:.92}
+.htop small{font-size:13px;color:#cfe7e2;line-height:1.6}
+.hbody{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center;padding-block:clamp(26px,5vw,60px) clamp(22px,4vw,44px)}
+.mark{width:clamp(96px,13vw,150px);aspect-ratio:1;border-radius:28px;background:#ffffff14;border:1px solid #ffffff30;backdrop-filter:blur(8px);display:grid;place-items:center;overflow:hidden}
+.mark img{width:78%;height:78%;object-fit:contain}
+.mark b{font:700 clamp(48px,7vw,76px)/1 "Readex Pro";color:#fff}
+.kick{display:inline-block;font-size:14px;font-weight:600;color:#bff0e6;background:#ffffff14;border:1px solid #ffffff26;border-radius:20px;padding:2px 12px}
+.hero h1{font-size:clamp(32px,5.4vw,56px);margin:10px 0 6px;letter-spacing:-.01em}
+.hero p{margin:0;color:#d7ebe7;max-width:40em;font-size:clamp(15.5px,1.7vw,18px)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#ffffff22;border-radius:18px;overflow:hidden;margin-bottom:clamp(24px,4vw,44px)}
+.stat{background:#0a3a34d9;padding:16px 18px}
+.stat b{display:block;font:700 clamp(26px,3.6vw,38px)/1.15 "Readex Pro";white-space:nowrap}
+.stat span{font-size:13.5px;color:#cfe7e2}
+.cta{display:inline-flex;align-items:center;gap:8px;margin-top:18px;min-height:46px;padding:0 20px;border-radius:14px;background:#fff;color:var(--acc);font-weight:700;text-decoration:none;transition:transform .2s}
+.cta:hover{transform:translateY(-2px)}
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding-block:clamp(28px,4vw,48px)}
+.tiles h2{grid-column:1/-1;font-size:clamp(22px,2.6vw,28px)}
+.tile{position:relative;display:flex;flex-direction:column;gap:10px;min-height:178px;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);text-decoration:none;transition:transform .25s,box-shadow .25s,border-color .25s;overflow:hidden}
+.tile:hover{transform:translateY(-4px);border-color:#0f6b5c55;box-shadow:0 14px 34px #0f6b5c1f}
+.tile .no{position:absolute;top:12px;left:16px;font:700 34px/1 "Readex Pro";color:#0f6b5c14}
+.ic{flex:none;width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--acc),var(--cy));color:#fff;display:grid;place-items:center}
+.ic svg{width:24px;height:24px}
+.tile h3{font-size:17px}
+.tile p{margin:0;font-size:14px;color:var(--mute);line-height:1.6}
+.tile i{margin-top:auto;font-style:normal;font-size:14px;font-weight:600;color:var(--acc)}
+/* chapter */
+.cbar{position:sticky;top:0;z-index:5;background:#ffffffeb;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.cbar .wrap{display:flex;align-items:center;gap:10px;min-height:58px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--soft);text-decoration:none;font-weight:600;font-size:14.5px}
+.back svg{width:18px;height:18px}
+.dots{display:flex;gap:6px;margin-inline-start:auto;overflow-x:auto;scrollbar-width:none}
+.dots a{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font:600 13px "Readex Pro";color:var(--mute);text-decoration:none;border:1px solid var(--line)}
+.dots a.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.chead{background:linear-gradient(180deg,var(--soft),#fff);border-bottom:1px solid var(--line)}
+.chead .wrap{display:flex;align-items:center;gap:16px;padding-block:clamp(24px,4vw,44px)}
+.chead .ic{width:60px;height:60px;border-radius:18px}
+.chead .ic svg{width:30px;height:30px}
+.chead small{display:block;color:var(--acc);font:600 14px "Readex Pro"}
+.chead h2{font-size:clamp(26px,3.6vw,38px)}
+.chead p{margin:4px 0 0;color:var(--mute)}
+.cbody{padding-block:clamp(24px,4vw,44px)}
+h3.t{font-size:19px;margin:30px 0 14px;display:flex;align-items:center;gap:10px}
+h3.t::before{content:"";flex:none;width:6px;height:22px;border-radius:3px;background:linear-gradient(var(--acc),var(--cy))}
+h3.t:first-child{margin-top:0}
 .two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:#0f6b5c55}
 .card h4{font-size:16.5px;margin-bottom:4px}
 .card p{margin:0;color:var(--mute);font-size:15px}
+.card ul{margin:6px 0 0;padding-inline-start:20px;font-size:15px}
 .soft{background:var(--soft);border-color:transparent}
 .bio p{margin:0 0 12px}
-.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;background:var(--soft);border-radius:14px;padding:16px 18px;font-size:15px;margin:0}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;background:var(--soft);border-radius:16px;padding:18px;font-size:15px;margin:0}
 .kv dt{color:var(--mute)}
 .kv dd{margin:0;font-weight:600}
-.badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.badge{border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center;background:var(--card)}
+.career{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.job{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--card)}
+.job.now{border-color:var(--acc);box-shadow:inset 0 3px 0 var(--acc)}
+.job small{color:var(--acc);font:600 14px "Readex Pro";white-space:nowrap}
+.job h4{font-size:16.5px;margin:2px 0 8px}
+.job ul{margin:0;padding-inline-start:18px;font-size:14.5px;color:var(--mute)}
+ol.ph{margin:0;padding-inline-start:22px}
+ol.ph li,ul.ok li{margin-bottom:8px}
+ul.ok{margin:0;padding-inline-start:20px}
+ul.ok li::marker,.card ul li::marker{color:var(--acc)}
+.badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.badge{border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center;background:var(--card);box-shadow:var(--sh);transition:transform .25s}
+.badge:hover{transform:translateY(-4px)}
 .badge img{width:min(130px,80%);margin:0 auto 10px;aspect-ratio:1;object-fit:contain}
 .badge h4{font-size:15.5px}
 .badge p{margin:2px 0 0;font-size:13.5px;color:var(--mute)}
-ol.ph{margin:0;padding-inline-start:22px}
-ol.ph li{margin-bottom:8px}
-ul.ok{margin:0;padding-inline-start:20px}
-ul.ok li{margin-bottom:6px}
-ul.ok li::marker{color:var(--acc)}
-.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:16px}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th{background:var(--soft);text-align:start;padding:10px 14px;font-weight:600;color:var(--mute)}
 td{border-top:1px solid var(--line);padding:10px 14px;vertical-align:top}
-td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,14em),1fr));gap:12px}
-figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
-figure img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;cursor:zoom-in;background:var(--soft)}
-figure.tall img{aspect-ratio:3/4}
-figure.wide img{aspect-ratio:auto;min-height:120px}
-figcaption{padding:9px 12px;font-size:14px;color:var(--mute);line-height:1.6}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+td.n{white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;font-size:15px;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
 .btn.o{background:none;color:var(--acc);border:1.5px solid var(--acc)}
 .btn svg{width:18px;height:18px}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .chips span{background:var(--soft);border-radius:10px;padding:4px 12px;font-size:14px}
+/* gallery carousel */
+.car{position:relative}
+.track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.track::-webkit-scrollbar{display:none}
+.track figure{flex:0 0 clamp(220px,30%,330px);scroll-snap-align:start;margin:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.track figure.w{flex-basis:clamp(260px,46%,520px)}
+.track img{width:100%;height:240px;object-fit:cover;object-position:top;cursor:zoom-in;background:var(--soft)}
+.track figure.w img{height:auto;max-height:340px;object-fit:contain}
+figcaption{padding:9px 12px;font-size:14px;color:var(--mute);line-height:1.6}
+.nav2{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.nav2 button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center}
+.nav2 button svg{width:20px;height:20px}
+.single{margin:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.single img{width:100%;cursor:zoom-in}
 .vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.vids video{width:100%;aspect-ratio:9/16;background:#000;display:block;cursor:pointer}
-.big{font-size:clamp(40px,6vw,60px);font-weight:700;line-height:1;color:var(--acc)}
+.vids figure{margin:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#000}
+.vids video{width:100%;aspect-ratio:9/16;display:block;background:#000}
+.vids figcaption{background:var(--card)}
+.big{font:700 clamp(42px,6vw,64px)/1 "Readex Pro";background:linear-gradient(90deg,var(--acc),var(--cy));-webkit-background-clip:text;background-clip:text;color:transparent}
 .ba{display:grid;gap:10px;margin:14px 0 18px}
 .ba div{display:grid;grid-template-columns:7.5em minmax(0,1fr);align-items:center;gap:12px;font-size:15px}
-.ba i{display:block;height:32px;border-radius:8px;background:var(--line);color:var(--ink);font:700 16px/32px "IBM Plex Sans Arabic",sans-serif;padding-inline:12px;font-style:normal;text-align:end}
-.ba i.up{background:var(--acc);color:#fff}
+.ba i{display:block;height:34px;border-radius:10px;background:var(--line);font:600 16px/34px "Readex Pro";padding-inline:12px;font-style:normal;text-align:end;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.ba i.up{background:linear-gradient(90deg,var(--cy),var(--acc));color:#fff}
 .note{font-size:14px;color:var(--mute)}
-footer{border-top:1px solid var(--line);padding-block:26px;font-size:14.5px;color:var(--mute)}
-dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
-dialog img{max-height:90vh;width:auto;border-radius:10px}
-dialog::backdrop{background:#000d}
-dialog button{position:fixed;top:12px;left:12px;width:44px;height:44px;border-radius:22px;border:0;font-size:18px;cursor:pointer}
-@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.career{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.badges{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vids{grid-template-columns:minmax(0,1fr);max-width:340px;margin-inline:auto}.ba div{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding:8px 10px}.bar .logo{height:44px}}
-#gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:24px}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-block:8px 40px}
+.pn a{display:flex;flex-direction:column;gap:2px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;text-decoration:none;transition:border-color .2s}
+.pn a:hover{border-color:var(--acc)}
+.pn small{color:var(--mute);font-size:13px}
+.pn b{font-family:"Readex Pro";font-weight:600}
+.pn a.nx{text-align:end}
+footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:var(--mute)}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+dialog{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh}
+dialog[open]{display:grid;place-items:center}
+dialog img{max-width:94vw;max-height:84vh;border-radius:10px}
+dialog::backdrop{background:#000e}
+dialog .x,dialog .pv,dialog .nx2{position:fixed;width:46px;height:46px;border-radius:23px;border:0;background:#ffffffde;cursor:pointer;display:grid;place-items:center}
+dialog .x{top:14px;left:14px;font-size:18px}
+dialog .pv{right:12px;top:50%}
+dialog .nx2{left:12px;top:50%}
+dialog .pv svg,dialog .nx2 svg{width:22px;height:22px}
+dialog p{position:fixed;bottom:14px;inset-inline:0;text-align:center;color:#fff;font-size:14px;margin:0;padding-inline:20px}
+#gate{position:fixed;inset:0;z-index:50;background:#082f2a;color:#fff;display:grid;place-items:center;padding:24px;isolation:isolate;overflow:hidden}
+#gate::before{content:"";position:absolute;inset:-20%;z-index:-1;background:radial-gradient(40% 50% at 80% 20%,#12a5a0aa,transparent 70%),radial-gradient(45% 55% at 15% 85%,#0f6b5ccc,transparent 70%)}
 #gate form{width:min(360px,100%);text-align:center}
-#gate img{height:60px;margin:0 auto 18px}
+#gate .moe{height:58px;margin:0 auto 18px;filter:brightness(0) invert(1)}
 #gate h2{font-size:22px;margin-bottom:6px}
-#gate p{color:var(--mute);font-size:15px;margin:0 0 18px}
-#gate input{width:100%;font:16px "IBM Plex Sans Arabic",sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);text-align:center}
-#gate input:focus{outline:2px solid var(--acc);border-color:var(--acc)}
-#gate button{width:100%;margin-top:10px;min-height:46px;border:0;border-radius:12px;background:var(--acc);color:#fff;font:600 16px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
-#gate .err{color:#c0392b;font-size:14px;min-height:22px;margin-top:8px}
+#gate p{color:#cfe7e2;font-size:15px;margin:0 0 18px}
+#gate input{width:100%;font:16px "IBM Plex Sans Arabic",sans-serif;padding:12px 14px;border:1.5px solid #ffffff40;border-radius:14px;background:#ffffff14;color:#fff;text-align:center}
+#gate input::placeholder{color:#cfe7e2}
+#gate input:focus{outline:2px solid #fff}
+#gate button{width:100%;margin-top:10px;min-height:48px;border:0;border-radius:14px;background:#fff;color:var(--acc);font-weight:700;font-size:16px;cursor:pointer}
+#gate .err{color:#ffd2cc;font-size:14px;min-height:22px;margin-top:8px}
 body.locked{overflow:hidden}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.career{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.hbody{grid-template-columns:minmax(0,1fr)}.tile{min-height:0}.badges{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vids{grid-template-columns:minmax(0,1fr);max-width:340px;margin-inline:auto}.ba div{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding:8px 10px}.track figure{flex-basis:78%}.track figure.w{flex-basis:88%}.pn{grid-template-columns:minmax(0,1fr)}.dots{display:none}}
+@media(max-width:380px){.tiles{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero::before{animation:none}.view.on{animation:none}.rv{opacity:1;transform:none;transition:none}.ba i{transition:none}}
 </style>
 </head>
 <body class="locked">
-<div id="gate"><form id="gf" autocomplete="off"><img src="img/moe.png" alt="وزارة التعليم"><h2>ملف الإنجاز المهني</h2><p>عبدالرحمن شداد البشري<br>أدخل كلمة المرور لعرض الملف</p><input id="gp" type="password" inputmode="text" aria-label="كلمة المرور" placeholder="كلمة المرور"><button type="submit">دخول</button><div class="err" id="ge"></div></form></div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
- <defs>
-  <symbol id="i-id" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M7.5 17.5c1-2 2.6-3 4.5-3s3.5 1 4.5 3"/></symbol>
-  <symbol id="i-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 13.8 7 21l5-2.6 5 2.6-1.5-7.2"/></symbol>
-  <symbol id="i-screen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="m10 8 4 2-4 2z"/></symbol>
-  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M7 16v-3M11 16V9M15 16v-5M19 16V6"/></symbol>
-  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7.5 4.5 4 4.5v13c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-13c-3.5 0-6 .5-8 2z"/><path d="M12 6.5v13"/></symbol>
-  <symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M3 19c.6-3 2.6-5 5-5s4.4 2 5 5"/><path d="M14 14.5c.7-.3 1.6-.5 2.5-.5 2.2 0 4 1.7 4.5 4.5"/></symbol>
-  <symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/><path d="M22 9v5"/></symbol>
-  <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
-  <symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
- </defs>
-</svg>
+<div id="gate"><form id="gf" autocomplete="off"><img class="moe" src="img/moe.png" alt="وزارة التعليم"><h2>ملف الإنجاز المهني</h2><p>عبدالرحمن شداد البشري<br>أدخل كلمة المرور لعرض الملف</p><input id="gp" type="password" aria-label="كلمة المرور" placeholder="كلمة المرور"><button type="submit">دخول</button><div class="err" id="ge"></div></form></div>
 
-<header class="wrap">
- <div class="bar">
-  <img class="logo" src="img/moe.png" alt="وزارة التعليم">
-  <div class="org">الإدارة العامة للتعليم بمنطقة الرياض – قطاع تعليم شقراء<br>ابتدائية الإمام عاصم لتحفيظ القرآن الكريم</div>
- </div>
- <div class="hero">
-  <div class="kick">ملف الإنجاز المهني</div>
-  <h1>عبدالرحمن شداد البشري</h1>
-  <p>معلم لغة عربية، أحد عشر عامًا دراسيًا بين التدريس والإرشاد الطلابي والقيادة المدرسية في المرحلتين الابتدائية والمتوسطة.</p>
-  <div class="figs">
-   <div class="fig"><b>11</b><span>عامًا دراسيًا في التعليم</span></div>
-   <div class="fig"><b>عامان</b><span>خبير مايكروسوفت للتعلم الإبداعي</span></div>
-   <div class="fig"><b>المستوى 8</b><span>في Microsoft Learn</span></div>
-   <div class="fig"><b>17.8 / 20</b><span>متوسط طلاب السادس في اختبار الفترة</span></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="i-id" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M7.5 17.5c1-2 2.6-3 4.5-3s3.5 1 4.5 3"/></symbol>
+ <symbol id="i-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 13.8 7 21l5-2.6 5 2.6-1.5-7.2"/></symbol>
+ <symbol id="i-screen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="m10 8 4 2-4 2z"/></symbol>
+ <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M7 16v-3M11 16V9M15 16v-5M19 16V6"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7.5 4.5 4 4.5v13c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-13c-3.5 0-6 .5-8 2z"/><path d="M12 6.5v13"/></symbol>
+ <symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M3 19c.6-3 2.6-5 5-5s4.4 2 5 5"/><path d="M14 14.5c.7-.3 1.6-.5 2.5-.5 2.2 0 4 1.7 4.5 4.5"/></symbol>
+ <symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/><path d="M22 9v5"/></symbol>
+ <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+ <symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+ <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10"/></symbol>
+ <symbol id="i-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></symbol>
+ <symbol id="i-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></symbol>
+</defs></svg>
+
+<!-- HOME -->
+<div class="view" id="v-home">
+ <header class="hero">
+  <div class="wrap">
+   <div class="htop"><img class="moe" src="img/moe.png" alt="وزارة التعليم"><small>الإدارة العامة للتعليم بمنطقة الرياض – قطاع تعليم شقراء<br>ابتدائية الإمام عاصم لتحفيظ القرآن الكريم</small></div>
+   <div class="hbody">
+    <div class="mark" id="mark"><b>ع</b></div>
+    <div>
+     <span class="kick">ملف الإنجاز المهني · 1448هـ</span>
+     <h1>عبدالرحمن شداد البشري</h1>
+     <p>معلم لغة عربية، أحد عشر عامًا دراسيًا بين التدريس والإرشاد الطلابي والقيادة المدرسية. خبير مايكروسوفت للتعلم الإبداعي، ومطوّر منصة «أبطال القراءة».</p>
+     <a class="cta" href="#identity">استعرض الملف<svg width="18" height="18"><use href="#i-l"/></svg></a>
+    </div>
+   </div>
+   <div class="stats">
+    <div class="stat"><b data-to="11">0</b><span>عامًا دراسيًا في التعليم</span></div>
+    <div class="stat"><b data-to="2">0</b><span>عامان متتاليان خبيرًا لمايكروسوفت</span></div>
+    <div class="stat"><b data-to="46">0</b><span>شارة في Microsoft Learn</span></div>
+    <div class="stat"><b data-to="17.8" data-d="1" data-suf=" / 20">0</b><span>متوسط طلابي في اختبار الفترة</span></div>
+   </div>
   </div>
- </div>
-</header>
+ </header>
+ <div class="wrap"><div class="tiles" id="tiles"><h2>محتويات الملف</h2></div></div>
+</div>
 
-<nav><div class="wrap" id="nav"></div></nav>
+<!-- CHAPTER SHELL -->
+<div class="view" id="v-ch">
+ <div class="cbar"><div class="wrap"><a class="back" href="#home"><svg><use href="#i-home"/></svg>الرئيسية</a><div class="dots" id="dots"></div></div></div>
+ <div class="chead"><div class="wrap"><div class="ic"><svg id="chIc"><use href="#i-id"/></svg></div><div><small id="chNo"></small><h2 id="chT"></h2><p id="chS"></p></div></div></div>
+ <div class="wrap cbody" id="chBody"></div>
+ <div class="wrap pn" id="pn"></div>
+</div>
 
-<main>
-<section id="identity"><div class="wrap">
- <div class="sh"><div class="ic"><svg><use href="#i-id"/></svg></div><div><small>01</small><h2>الهوية المهنية</h2></div></div>
- <div class="two">
+<footer><div class="wrap">عبدالرحمن شداد البشري – معلم لغة عربية، ابتدائية الإمام عاصم لتحفيظ القرآن الكريم، قطاع تعليم شقراء · البريد الوزاري: <span dir="ltr">t169039@rb.moe.gov.sa</span> · آخر تحديث: نوفمبر 2026م</div></footer>
+
+<dialog id="lb"><button class="x" type="button" aria-label="إغلاق">✕</button><button class="pv" type="button" aria-label="السابق"><svg><use href="#i-r"/></svg></button><img id="lbi" alt=""><button class="nx2" type="button" aria-label="التالي"><svg><use href="#i-l"/></svg></button><p id="lbc"></p></dialog>
+
+<!-- chapter contents -->
+<template id="c-identity">
+ <div class="two rv">
   <div class="bio">
+   <h3 class="t">النبذة</h3>
    <p>معلم في المرحلة الابتدائية، تمتد مسيرتي المهنية عبر أحد عشر عامًا دراسيًا، تنوعت خلالها خبراتي بين التدريس والإرشاد الطلابي والقيادة المدرسية، وعملت في المرحلتين الابتدائية والمتوسطة.</p>
    <p>أسهم هذا التنوع في بناء خبرة تربوية وإدارية متكاملة، وتعزيز مهاراتي في التعامل مع المتعلمين وفهم احتياجاتهم وتطوير الممارسات التعليمية.</p>
    <p>أهتم بالابتكار في التعليم، وتوظيف التقنيات الحديثة، وإنتاج المحتوى التعليمي الرقمي، والتطوير المهني المستمر، وقد حصلت على اعتماد خبير مايكروسوفت للتعلم الإبداعي (MIE Expert) لعامين متتاليين (2023-2024 و2024-2025).</p>
    <p>أعمل حاليًا معلمًا للصف السادس الابتدائي في ابتدائية الإمام عاصم بمحافظة شقراء.</p>
   </div>
+  <div><h3 class="t">بطاقة المعلم</h3>
   <dl class="kv">
    <dt>المؤهل العلمي</dt><dd>بكالوريوس اللغة العربية</dd>
    <dt>الرخصة المهنية</dt><dd>ممارس</dd>
    <dt>المواد الحالية</dt><dd>لغتي الجميلة للصف السادس، والدراسات الاجتماعية للصفين الخامس والسادس</dd>
    <dt>البريد الوزاري</dt><dd dir="ltr" style="text-align:right">t169039@rb.moe.gov.sa</dd>
-  </dl>
+  </dl></div>
  </div>
- <h3 class="t">المسيرة الوظيفية</h3>
- <div class="career" id="career"></div>
- <h3 class="t">الرؤية والرسالة والقيم</h3>
- <div class="cards">
+ <h3 class="t rv">المسيرة الوظيفية</h3>
+ <div class="career rv">
+  <div class="job now"><small>2022 – الآن</small><h4>ابتدائية الإمام عاصم – شقراء</h4><ul><li>معلم للصف الخامس الابتدائي – عامان</li><li>وكيل المدرسة – عام ونصف</li><li>معلم للصف السادس الابتدائي – حتى الآن</li></ul></div>
+  <div class="job"><small>2019 – 2022</small><h4>ابتدائية عثمان بن عفان – شقراء</h4><ul><li>معلم للصف الخامس الابتدائي – ثلاثة أعوام</li></ul></div>
+  <div class="job"><small>2016 – 2019</small><h4>مدرسة الأخاشيم – شرورة</h4><ul><li>معلم للمرحلة المتوسطة – عام</li><li>معلم للصف الأول الابتدائي – عام</li><li>مرشد طلابي – عام</li></ul></div>
+ </div>
+ <h3 class="t rv">الرؤية والرسالة والقيم</h3>
+ <div class="cards rv">
   <div class="card soft"><h4>رؤيتي</h4><p>متعلم قارئ واعٍ، يعتز بلغته ودينه ووطنه، ويوظف ما تعلّمه في حياته.</p></div>
   <div class="card soft"><h4>رسالتي</h4><p>تقديم تعليم تفاعلي محفّز يراعي الفروق الفردية، ويوظف التقنية توظيفًا هادفًا، ويرفع مهارات الطلاب اللغوية ونواتج تعلمهم.</p></div>
   <div class="card soft"><h4>قيمي</h4><p>الإخلاص، والإتقان، والعدل بين الطلاب، والتعلم المستمر، والتعاون مع الزملاء.</p></div>
  </div>
- <div class="two" style="margin-top:4px">
-  <div><h3 class="t">فلسفتي التعليمية</h3>
-   <ol class="ph">
-    <li><b>الطالب محور التعلم:</b> يحدث التعلم الحقيقي حين يشارك الطالب ويجرّب ويُنتج، لا حين يكتفي بالاستماع.</li>
-    <li><b>التشخيص قبل التدريس:</b> أبدأ بمعرفة مستوى طلابي وأنماط تعلمهم، ثم أبني خطتي على ما أجد.</li>
-    <li><b>التقنية وسيلة لا غاية:</b> أوظفها حين تختصر الطريق إلى الهدف وتزيد دافعية المتعلم.</li>
-   </ol></div>
-  <div><h3 class="t">أهدافي المهنية</h3>
-   <ul class="ok">
-    <li>رفع مستوى طلاب الصف السادس في مهارات الفهم القرائي استعدادًا للاختبارات الوطنية (نافس).</li>
-    <li>توسيع منصة «أبطال القراءة» لتخدم طلاب مدارس أخرى.</li>
-    <li>التقدم في مستويات الرخصة المهنية.</li>
-    <li>نقل خبرتي إلى الزملاء في توظيف التقنية والذكاء الاصطناعي في التعليم.</li>
-   </ul></div>
+ <div class="two rv">
+  <div><h3 class="t">فلسفتي التعليمية</h3><ol class="ph">
+   <li><b>الطالب محور التعلم:</b> يحدث التعلم الحقيقي حين يشارك الطالب ويجرّب ويُنتج، لا حين يكتفي بالاستماع.</li>
+   <li><b>التشخيص قبل التدريس:</b> أبدأ بمعرفة مستوى طلابي وأنماط تعلمهم، ثم أبني خطتي على ما أجد.</li>
+   <li><b>التقنية وسيلة لا غاية:</b> أوظفها حين تختصر الطريق إلى الهدف وتزيد دافعية المتعلم.</li></ol></div>
+  <div><h3 class="t">أهدافي المهنية</h3><ul class="ok">
+   <li>رفع مستوى طلاب الصف السادس في مهارات الفهم القرائي استعدادًا للاختبارات الوطنية (نافس).</li>
+   <li>توسيع منصة «أبطال القراءة» لتخدم طلاب مدارس أخرى.</li>
+   <li>التقدم في مستويات الرخصة المهنية.</li>
+   <li>نقل خبرتي إلى الزملاء في توظيف التقنية والذكاء الاصطناعي في التعليم.</li></ul></div>
  </div>
-</div></section>
+</template>
 
-<section id="awards"><div class="wrap">
- <div class="sh"><div class="ic"><svg><use href="#i-award"/></svg></div><div><small>02</small><h2>الإنجازات والتميز المهني</h2></div></div>
- <p class="lead">اعتمادات مهنية نوعية من مايكروسوفت، موثّقة على منصة Credly.</p>
- <div class="badges">
-  <div class="badge"><img loading="lazy" src="img/b-mie2324.png" alt="شارة خبير مايكروسوفت 2023-2024"><h4>خبير مايكروسوفت للتعلم الإبداعي</h4><p>2023-2024 · صدرت في 2/10/2023م</p></div>
-  <div class="badge"><img loading="lazy" src="img/b-mie2425.png" alt="شارة خبير مايكروسوفت 2024-2025"><h4>خبير مايكروسوفت للتعلم الإبداعي</h4><p>2024-2025 · صدرت في 16/9/2024م</p></div>
-  <div class="badge"><img loading="lazy" src="img/b-explorer.png" alt="شارة Microsoft Elevate Educator Explorer"><h4>Microsoft Elevate Educator</h4><p>Explorer · صدرت في 19/11/2026م</p></div>
+<template id="c-awards">
+ <div class="badges rv">
+  <div class="badge"><img src="img/b-mie2324.png" alt="شارة خبير مايكروسوفت 2023-2024"><h4>خبير مايكروسوفت للتعلم الإبداعي</h4><p>2023-2024 · صدرت في 2/10/2023م</p></div>
+  <div class="badge"><img src="img/b-mie2425.png" alt="شارة خبير مايكروسوفت 2024-2025"><h4>خبير مايكروسوفت للتعلم الإبداعي</h4><p>2024-2025 · صدرت في 16/9/2024م</p></div>
+  <div class="badge"><img src="img/b-explorer.png" alt="شارة Microsoft Elevate Educator Explorer"><h4>Microsoft Elevate Educator</h4><p>Explorer · صدرت في 19/11/2026م</p></div>
  </div>
- <div class="btns"><a class="btn" href="https://www.credly.com/users/abdulrahman-alharbi.9723890e" target="_blank" rel="noopener">التحقق من الشارات على Credly<svg><use href="#i-out"/></svg></a></div>
- <h3 class="t">الشهادات</h3>
- <div class="gal">
-  <figure class="wide"><img loading="lazy" src="img/cert-mie2324.jpg" alt="شهادة خبير مايكروسوفت 2023-2024"><figcaption>شهادة خبير مايكروسوفت 2023-2024</figcaption></figure>
-  <figure class="wide"><img loading="lazy" src="img/cert-mie2425.jpg" alt="شهادة خبير مايكروسوفت 2024-2025"><figcaption>شهادة خبير مايكروسوفت 2024-2025</figcaption></figure>
-  <figure class="wide"><img loading="lazy" src="img/cert-kulluna.jpg" alt="شهادة كلنا خبراء"><figcaption>«كلنا خبراء»: برنامج الترشيح لخبير مايكروسوفت، 35 ساعة</figcaption></figure>
+ <div class="btns rv"><a class="btn" href="https://www.credly.com/users/abdulrahman-alharbi.9723890e" target="_blank" rel="noopener">التحقق من الشارات على Credly<svg><use href="#i-out"/></svg></a></div>
+ <h3 class="t rv">الشهادات</h3>
+ <div class="car rv" data-car>
+  <div class="track">
+   <figure class="w"><img src="img/cert-mie2324.jpg" alt="شهادة خبير مايكروسوفت 2023-2024" loading="lazy"><figcaption>شهادة خبير مايكروسوفت 2023-2024</figcaption></figure>
+   <figure class="w"><img src="img/cert-mie2425.jpg" alt="شهادة خبير مايكروسوفت 2024-2025" loading="lazy"><figcaption>شهادة خبير مايكروسوفت 2024-2025</figcaption></figure>
+   <figure class="w"><img src="img/cert-kulluna.jpg" alt="شهادة كلنا خبراء" loading="lazy"><figcaption>«كلنا خبراء»: برنامج الترشيح لخبير مايكروسوفت، 35 ساعة</figcaption></figure>
+  </div>
  </div>
-</div></section>
+ <h3 class="t rv">أبرز مسارات Microsoft Learn</h3>
+ <div class="cards rv">
+  <div class="card"><h4>أكاديمية مدرّب المعلمين</h4><p>مسار يؤهل لتدريب الزملاء – 19/5/2023م</p></div>
+  <div class="card"><h4>الذكاء الاصطناعي للمعلمين</h4><p>أُكمل في 19/11/2026م</p></div>
+  <div class="card"><h4>المستوى 8</h4><p>60,325 نقطة خبرة، و46 شارة، و6 مسارات مكتملة</p></div>
+ </div>
+</template>
 
-<section id="innovation"><div class="wrap">
- <div class="sh"><div class="ic"><svg><use href="#i-screen"/></svg></div><div><small>03</small><h2>الابتكار والإنتاج التعليمي</h2></div></div>
- <div class="two">
+<template id="c-innovation">
+ <div class="two rv">
   <div>
-   <h3 class="t" style="margin-top:0">منصة «أبطال القراءة»</h3>
+   <h3 class="t">منصة «أبطال القراءة»</h3>
    <p>منصة تعليمية تفاعلية طوّرتها لطلاب الصف السادس، تحوّل التدريب على الفهم القرائي إلى تنافس ممتع وفق مهارات الاختبارات الوطنية (نافس).</p>
    <div class="chips"><span>30 نصًّا قرائيًّا</span><span>15 مهارة قرائية</span><span>تحدٍّ يومي</span><span>تحدي 1 ضد 1</span><span>لوحة صدارة</span><span>لوحة متابعة للمعلم</span><span>شهادات إنجاز تلقائية</span></div>
    <div class="btns"><a class="btn" href="https://rahman-alharbi.github.io/reading-heroes/" target="_blank" rel="noopener">زيارة المنصة<svg><use href="#i-out"/></svg></a></div>
   </div>
-  <figure class="wide"><img loading="lazy" src="img/abtal.jpg" alt="منصة أبطال القراءة"><figcaption>واجهات منصة أبطال القراءة</figcaption></figure>
+  <figure class="single"><img src="img/abtal.jpg" alt="واجهات منصة أبطال القراءة" loading="lazy"><figcaption>واجهات منصة أبطال القراءة</figcaption></figure>
  </div>
- <h3 class="t">الدروس المرئية</h3>
- <p class="lead" style="margin:0 0 14px">مقاطع قصيرة من إعدادي وبصوتي، يرجع إليها الطالب قبل الدرس أو بعده. اضغط على المقطع لتشغيله.</p>
- <div class="vids">
+ <h3 class="t rv">الدروس المرئية</h3>
+ <p class="note rv" style="margin-top:-6px">مقاطع قصيرة من إعدادي وبصوتي، يرجع إليها الطالب قبل الدرس أو بعده.</p>
+ <div class="vids rv">
   <figure><video controls preload="metadata" playsinline poster="img/poster-wasf.jpg" src="wasf.mp4"></video><figcaption>لغتي الجميلة – وصف الشخصية</figcaption></figure>
   <figure><video controls preload="metadata" playsinline poster="img/poster-talkhis.jpg" src="talkhis.mp4"></video><figcaption>لغتي الجميلة – التلخيص</figcaption></figure>
   <figure><video controls preload="metadata" playsinline poster="img/poster-manatiq.jpg" src="manatiq.mp4"></video><figcaption>الدراسات الاجتماعية – المناطق الإدارية (الصف الخامس)</figcaption></figure>
  </div>
- <div class="two" style="margin-top:6px">
-  <div>
-   <h3 class="t">مسابقة اليوم الوطني الـ96</h3>
-   <p>مسابقة تفاعلية من 30 سؤالًا على السبورة التفاعلية، يتنافس فيها فريقان من طلاب الصف الخامس في حصة الدراسات الاجتماعية، ولكل فريق ثلاث وسائل مساعدة.</p>
-   <h3 class="t">توظيف الذكاء الاصطناعي</h3>
-   <p>أستعين بأدوات الذكاء الاصطناعي في بناء المنصة والمسابقات والمقاطع، وأراجع المحتوى وأدققه قبل تقديمه للطلاب. وأكملت مسار «الذكاء الاصطناعي للمعلمين» من مايكروسوفت.</p>
-   <h3 class="t">لوحة «بادلت» لمنتجات الطلاب</h3>
-   <p>خرائط ذهنية ومنتجات للطلاب في دروس النحو، مع تعليقي عليها.</p>
-   <div class="btns"><a class="btn o" href="https://padlet.com/Abdu1rahman/padlet-wm7ejfbdcpswsrz5" target="_blank" rel="noopener">فتح اللوحة<svg><use href="#i-out"/></svg></a></div>
-  </div>
-  <div class="gal">
-   <figure class="tall"><img loading="lazy" src="img/nd-screen.jpg" alt="مسابقة اليوم الوطني"><figcaption>سؤال من مسابقة اليوم الوطني</figcaption></figure>
-   <figure class="tall"><img loading="lazy" src="img/padlet-map.jpg" alt="خريطة ذهنية"><figcaption>خريطة «تنوين الاسم» لطالب</figcaption></figure>
-  </div>
+ <div class="cards rv" style="margin-top:22px">
+  <div class="card"><h4>مسابقة اليوم الوطني الـ96</h4><p>30 سؤالًا تفاعليًّا على السبورة، يتنافس فيها فريقان من طلاب الصف الخامس، ولكل فريق ثلاث وسائل مساعدة.</p></div>
+  <div class="card"><h4>توظيف الذكاء الاصطناعي</h4><p>أستعين بأدواته في بناء المنصة والمسابقات والمقاطع، وأراجع المحتوى وأدققه قبل تقديمه للطلاب.</p></div>
+  <div class="card"><h4>لوحة «بادلت» لمنتجات الطلاب</h4><p>خرائط ذهنية ومنتجات للطلاب في دروس النحو، مع تعليقي عليها.</p><div class="btns"><a class="btn o" href="https://padlet.com/Abdu1rahman/padlet-wm7ejfbdcpswsrz5" target="_blank" rel="noopener">فتح اللوحة<svg><use href="#i-out"/></svg></a></div></div>
  </div>
-</div></section>
+ <h3 class="t rv">من الإنتاج</h3>
+ <div class="car rv" data-car><div class="track">
+  <figure><img src="img/nd-screen.jpg" alt="مسابقة اليوم الوطني" loading="lazy"><figcaption>سؤال من مسابقة اليوم الوطني</figcaption></figure>
+  <figure><img src="img/padlet-map.jpg" alt="خريطة ذهنية" loading="lazy"><figcaption>خريطة «تنوين الاسم» لطالب على بادلت</figcaption></figure>
+  <figure><img src="img/poster-talkhis.jpg" alt="درس التلخيص" loading="lazy"><figcaption>من مقطع درس «التلخيص»</figcaption></figure>
+  <figure><img src="img/poster-manatiq.jpg" alt="درس المناطق الإدارية" loading="lazy"><figcaption>من مقطع درس «المناطق الإدارية»</figcaption></figure>
+ </div></div>
+</template>
 
-<section id="impact"><div class="wrap">
- <div class="sh"><div class="ic"><svg><use href="#i-chart"/></svg></div><div><small>04</small><h2>الأثر التعليمي والمهني</h2></div></div>
- <div class="two">
+<template id="c-impact">
+ <div class="two rv">
   <div>
-   <div class="big">+3.6 درجة</div>
+   <small class="note">مقدار التحسن في المتوسط</small><div class="big">3.6 درجة</div>
    <p>ارتفع متوسط طلاب الصف السادس في لغتي الجميلة من 14.2 في الاختبار القبلي إلى 17.8 في اختبار الفترة (من 20 درجة).</p>
-   <div class="ba">
-    <div><span>الاختبار القبلي</span><i style="width:71%">14.2</i></div>
-    <div><span>اختبار الفترة</span><i class="up" style="width:89%">17.8</i></div>
-   </div>
-   <div class="scroll"><table>
-    <tr><th>المستوى</th><th>القبلي</th><th>الفترة</th></tr>
+   <div class="ba"><div><span>الاختبار القبلي</span><i data-w="71">14.2</i></div><div><span>اختبار الفترة</span><i class="up" data-w="89">17.8</i></div></div>
+   <div class="scroll"><table><tr><th>المستوى</th><th>القبلي</th><th>الفترة</th></tr>
     <tr><td>فوق المتوسط</td><td class="n">10</td><td class="n">24</td></tr>
     <tr><td>ضمن المتوسط</td><td class="n">14</td><td class="n">3</td></tr>
-    <tr><td>دون المتوسط</td><td class="n">1</td><td class="n">1</td></tr>
-   </table></div>
+    <tr><td>دون المتوسط</td><td class="n">1</td><td class="n">1</td></tr></table></div>
    <p class="note">اختبر القبلي 25 طالبًا من 28، واختبار الفترة 28 طالبًا. المصدر: خطة المراجعة والإثراءات ومعالجة الفاقد التعليمي – لغتي سادس 1448هـ.</p>
   </div>
   <div>
-   <h3 class="t" style="margin-top:0">ما الذي صنع الفرق؟</h3>
+   <h3 class="t">ما الذي صنع الفرق؟</h3>
    <ul class="ok">
     <li><b>تشخيص مبكر:</b> اختبار قبلي في ست مهارات، واستبيان أنماط التعلم استجاب له 24 طالبًا.</li>
     <li><b>معالجة وإثراء:</b> كشف متابعة للمتعثرين، وتعليم الأقران، وستة متفوقين يقودون المجموعات.</li>
@@ -278,143 +352,156 @@ body.locked{overflow:hidden}
     <li><b>تحفيز مستمر:</b> منصة أبطال القراءة، وتكريم العشرة الأوائل في لوحة صدارتها بشهادات مرقّمة حسب المراكز.</li>
     <li><b>تغذية راجعة:</b> تعليقات على منتجات الطلاب، وإشعار أولياء الأمور بالدرجات.</li>
    </ul>
-   <div class="gal" style="margin-top:16px">
-    <figure class="wide"><img loading="lazy" src="img/honor-cert.jpg" alt="شهادة تكريم"><figcaption>شهادة تكريم لأحد العشرة الأوائل في لوحة الصدارة</figcaption></figure>
-    <figure class="wide"><img loading="lazy" src="img/vark.jpg" alt="تقرير أنماط التعلم"><figcaption>تقرير نتائج استبيان أنماط التعلم</figcaption></figure>
-   </div>
   </div>
  </div>
-</div></section>
+ <h3 class="t rv">الشواهد</h3>
+ <div class="car rv" data-car><div class="track">
+  <figure class="w"><img src="img/honor-cert.jpg" alt="شهادة تكريم" loading="lazy"><figcaption>شهادة تكريم لأحد العشرة الأوائل في لوحة الصدارة</figcaption></figure>
+  <figure class="w"><img src="img/vark.jpg" alt="تقرير أنماط التعلم" loading="lazy"><figcaption>تقرير نتائج استبيان أنماط التعلم</figcaption></figure>
+  <figure><img src="img/padlet-map.jpg" alt="منتج طالب" loading="lazy"><figcaption>منتج طالب مع تغذية راجعة</figcaption></figure>
+ </div></div>
+</template>
 
-<section id="teaching"><div class="wrap">
- <div class="sh"><div class="ic"><svg><use href="#i-book"/></svg></div><div><small>05</small><h2>الممارسات التدريسية</h2></div></div>
- <div class="cards" id="strats"></div>
- <h3 class="t">أساليب التقويم</h3>
- <div class="chips"><span>تشخيصي: اختبار قبلي واستبيان أنماط التعلم</span><span>تكويني: أوراق التقويم وملزمة التعلم المتمايز</span><span>ختامي: اختبار الفترة عبر Microsoft Forms</span><span>بالأداء: العروض والمسابقات</span><span>بالمنتج: الخرائط الذهنية</span><span>ذاتي: منصة أبطال القراءة</span></div>
- <h3 class="t">من داخل الفصل</h3>
- <div class="gal">
-  <figure><img loading="lazy" src="img/space-1.jpg" alt="طالبان يعرضان"><figcaption>طالبان يقدّمان عرضًا عن المجموعة الشمسية لزملائهما</figcaption></figure>
-  <figure><img loading="lazy" src="img/space-2.jpg" alt="الطلاب يتابعون"><figcaption>الطلاب يتابعون عرض زملائهم في الأسبوع العالمي للفضاء</figcaption></figure>
-  <figure><img loading="lazy" src="img/lesson-plan.jpg" alt="تحضير درس"><figcaption>تحضير درس «الهمزة المتوسطة» في منصة مدرستي</figcaption></figure>
-  <figure><img loading="lazy" src="img/tawzi.jpg" alt="توزيع المنهج"><figcaption>توزيع منهج لغتي الجميلة مع تضمين مهارات نافس – 1448هـ</figcaption></figure>
-  <figure class="wide"><img loading="lazy" src="img/rules.jpg" alt="القوانين الصفية"><figcaption>القوانين الصفية في بداية الدروس</figcaption></figure>
- </div>
-</div></section>
+<template id="c-teaching">
+ <div class="cards rv" id="strats"></div>
+ <h3 class="t rv">أساليب التقويم</h3>
+ <div class="chips rv"><span>تشخيصي: اختبار قبلي واستبيان أنماط التعلم</span><span>تكويني: أوراق التقويم وملزمة التعلم المتمايز</span><span>ختامي: اختبار الفترة عبر Microsoft Forms</span><span>بالأداء: العروض والمسابقات</span><span>بالمنتج: الخرائط الذهنية</span><span>ذاتي: منصة أبطال القراءة</span></div>
+ <h3 class="t rv">من داخل الفصل</h3>
+ <div class="car rv" data-car><div class="track">
+  <figure><img src="img/space-1.jpg" alt="طالبان يعرضان" loading="lazy"><figcaption>طالبان يقدّمان عرضًا عن المجموعة الشمسية لزملائهما</figcaption></figure>
+  <figure><img src="img/space-2.jpg" alt="الطلاب يتابعون" loading="lazy"><figcaption>الطلاب يتابعون عرض زملائهم في الأسبوع العالمي للفضاء</figcaption></figure>
+  <figure><img src="img/lesson-plan.jpg" alt="تحضير درس" loading="lazy"><figcaption>تحضير درس «الهمزة المتوسطة» في منصة مدرستي</figcaption></figure>
+  <figure><img src="img/tawzi.jpg" alt="توزيع المنهج" loading="lazy"><figcaption>توزيع منهج لغتي الجميلة مع تضمين مهارات نافس – 1448هـ</figcaption></figure>
+  <figure class="w"><img src="img/rules.jpg" alt="القوانين الصفية" loading="lazy"><figcaption>القوانين الصفية في بداية الدروس</figcaption></figure>
+ </div></div>
+</template>
 
-<section id="initiatives"><div class="wrap">
- <div class="sh"><div class="ic"><svg><use href="#i-hand"/></svg></div><div><small>06</small><h2>المبادرات والمشاركات</h2></div></div>
- <div class="cards" id="inits"></div>
- <h3 class="t">الشراكة مع أولياء الأمور</h3>
- <div class="gal">
-  <figure class="tall"><img loading="lazy" src="img/wa-space.jpg" alt="رسالة لأولياء الأمور"><figcaption>إطلاع أولياء الأمور على تفعيل الأسبوع العالمي للفضاء</figcaption></figure>
-  <figure class="tall"><img loading="lazy" src="img/wa-share.jpg" alt="مشاركة التقارير"><figcaption>مشاركة تقرير أنماط التعلم، وشكر حضور الاجتماع، ومشاركة الدروس</figcaption></figure>
-  <figure class="tall"><img loading="lazy" src="img/mail-grades.jpg" alt="إشعار درجات"><figcaption>إشعار ولي الأمر بدرجات ابنه عبر البريد</figcaption></figure>
-  <figure class="tall"><img loading="lazy" src="img/mail-thanks.jpg" alt="شهادة شكر"><figcaption>إرسال شهادة شكر وتقدير لطالب متميز</figcaption></figure>
- </div>
- <h3 class="t">من المشاركات</h3>
- <div class="gal">
-  <figure class="tall"><img loading="lazy" src="img/shield-1.jpg" alt="درع المعرفة"><figcaption>طالب يجيب في مسابقة «درع المعرفة»</figcaption></figure>
-  <figure class="tall"><img loading="lazy" src="img/shield-2.jpg" alt="درع المعرفة"><figcaption>مسابقة «درع المعرفة» للصفين الرابع والخامس</figcaption></figure>
-  <figure class="tall"><img loading="lazy" src="img/init-1.jpg" alt="بطاقة المبادرة"><figcaption>بطاقة مبادرة «منصة أبطال القراءة» – 1447هـ</figcaption></figure>
- </div>
-</div></section>
+<template id="c-initiatives">
+ <div class="cards rv" id="inits"></div>
+ <h3 class="t rv">الشراكة مع أولياء الأمور</h3>
+ <div class="car rv" data-car><div class="track">
+  <figure><img src="img/wa-space.jpg" alt="رسالة لأولياء الأمور" loading="lazy"><figcaption>إطلاع أولياء الأمور على تفعيل الأسبوع العالمي للفضاء</figcaption></figure>
+  <figure><img src="img/wa-share.jpg" alt="مشاركة التقارير" loading="lazy"><figcaption>مشاركة تقرير أنماط التعلم، وشكر حضور الاجتماع، ومشاركة الدروس</figcaption></figure>
+  <figure><img src="img/mail-grades.jpg" alt="إشعار درجات" loading="lazy"><figcaption>إشعار ولي الأمر بدرجات ابنه عبر البريد</figcaption></figure>
+  <figure><img src="img/mail-thanks.jpg" alt="شهادة شكر" loading="lazy"><figcaption>إرسال شهادة شكر وتقدير لطالب متميز</figcaption></figure>
+ </div></div>
+ <h3 class="t rv">من المشاركات</h3>
+ <div class="car rv" data-car><div class="track">
+  <figure><img src="img/shield-1.jpg" alt="درع المعرفة" loading="lazy"><figcaption>طالب يجيب في مسابقة «درع المعرفة»</figcaption></figure>
+  <figure><img src="img/shield-2.jpg" alt="درع المعرفة" loading="lazy"><figcaption>مسابقة «درع المعرفة» للصفين الرابع والخامس</figcaption></figure>
+  <figure><img src="img/init-1.jpg" alt="بطاقة المبادرة" loading="lazy"><figcaption>بطاقة مبادرة «منصة أبطال القراءة» – 1447هـ</figcaption></figure>
+ </div></div>
+</template>
 
-<section id="growth"><div class="wrap">
- <div class="sh"><div class="ic"><svg><use href="#i-cap"/></svg></div><div><small>07</small><h2>التأهيل والتطوير المهني</h2></div></div>
- <div class="cards">
+<template id="c-growth">
+ <div class="cards rv">
   <div class="card soft"><h4>بكالوريوس اللغة العربية</h4><p>المؤهل العلمي</p></div>
   <div class="card soft"><h4>الرخصة المهنية – ممارس</h4><p>رخصة مزاولة مهنة التعليم</p></div>
   <div class="card soft"><h4>المستوى 8 في Microsoft Learn</h4><p>60,325 نقطة خبرة، و46 شارة، و6 مسارات تعليمية مكتملة</p></div>
  </div>
- <h3 class="t">البرامج التدريبية</h3>
- <div class="scroll"><table id="courses"><tr><th>البرنامج</th><th>الجهة</th><th>التاريخ</th><th>الساعات</th></tr></table></div>
- <h3 class="t">مسارات Microsoft Learn المكتملة</h3>
- <div class="scroll"><table id="paths"><tr><th>المسار التعليمي</th><th>تاريخ الإكمال</th></tr></table></div>
- <div class="btns"><a class="btn o" href="https://learn.microsoft.com/en-us/users/dhmi/" target="_blank" rel="noopener">الملف الشخصي في Microsoft Learn<svg><use href="#i-out"/></svg></a></div>
- <h3 class="t">من شهادات البرامج</h3>
- <div class="gal">
-  <figure class="wide"><img loading="lazy" src="img/cert-biaa.jpg" alt="شهادة إدارة البيئة الصفية"><figcaption>إدارة البيئة الصفية – المركز الوطني للتطوير المهني التعليمي</figcaption></figure>
-  <figure class="tall"><img loading="lazy" src="img/learn.jpg" alt="ملف Microsoft Learn"><figcaption>الملف الشخصي في Microsoft Learn</figcaption></figure>
- </div>
-</div></section>
+ <h3 class="t rv">البرامج التدريبية</h3>
+ <div class="scroll rv"><table id="courses"><tr><th>البرنامج</th><th>الجهة</th><th>التاريخ</th><th>الساعات</th></tr></table></div>
+ <h3 class="t rv">مسارات Microsoft Learn المكتملة</h3>
+ <div class="scroll rv"><table id="paths"><tr><th>المسار التعليمي</th><th>تاريخ الإكمال</th></tr></table></div>
+ <div class="btns rv"><a class="btn o" href="https://learn.microsoft.com/en-us/users/dhmi/" target="_blank" rel="noopener">الملف الشخصي في Microsoft Learn<svg><use href="#i-out"/></svg></a></div>
+ <h3 class="t rv">من الشهادات</h3>
+ <div class="car rv" data-car><div class="track">
+  <figure class="w"><img src="img/cert-biaa.jpg" alt="شهادة إدارة البيئة الصفية" loading="lazy"><figcaption>إدارة البيئة الصفية – المركز الوطني للتطوير المهني التعليمي</figcaption></figure>
+  <figure><img src="img/learn.jpg" alt="ملف Microsoft Learn" loading="lazy"><figcaption>الملف الشخصي في Microsoft Learn</figcaption></figure>
+ </div></div>
+</template>
 
-<section id="future"><div class="wrap">
- <div class="sh"><div class="ic"><svg><use href="#i-target"/></svg></div><div><small>08</small><h2>التطلعات المستقبلية</h2></div></div>
- <div class="cards">
-  <div class="card"><h4>نقاط القوة</h4><ul class="ok"><li>توظيف التقنية وإنتاج المحتوى الرقمي.</li><li>بناء القرار التعليمي على بيانات التشخيص.</li><li>التواصل المستمر مع أولياء الأمور.</li><li>خبرة متنوعة بين التدريس والإرشاد والقيادة.</li></ul></div>
-  <div class="card"><h4>فرص التحسين</h4><ul class="ok"><li>توثيق تبادل الزيارات الصفية مع الزملاء بانتظام.</li><li>قياس أثر منصة أبطال القراءة بأرقام دورية.</li><li>نقل الممارسات الناجحة إلى الزملاء بورش داخلية.</li></ul></div>
-  <div class="card"><h4>خطة التطوير المهني</h4><ul class="ok"><li>إكمال مسارات الذكاء الاصطناعي في Microsoft Learn.</li><li>حضور برامج في تعليم القراءة والاختبارات الوطنية.</li><li>تقديم ورشة داخلية في توظيف التقنية في التعليم.</li></ul></div>
+<template id="c-future">
+ <div class="cards rv">
+  <div class="card"><h4>نقاط القوة</h4><ul><li>توظيف التقنية وإنتاج المحتوى الرقمي.</li><li>بناء القرار التعليمي على بيانات التشخيص.</li><li>التواصل المستمر مع أولياء الأمور.</li><li>خبرة متنوعة بين التدريس والإرشاد والقيادة.</li></ul></div>
+  <div class="card"><h4>فرص التحسين</h4><ul><li>توثيق تبادل الزيارات الصفية مع الزملاء بانتظام.</li><li>قياس أثر منصة أبطال القراءة بأرقام دورية.</li><li>نقل الممارسات الناجحة إلى الزملاء بورش داخلية.</li></ul></div>
+  <div class="card"><h4>خطة التطوير المهني</h4><ul><li>إكمال مسارات الذكاء الاصطناعي في Microsoft Learn.</li><li>حضور برامج في تعليم القراءة والاختبارات الوطنية.</li><li>تقديم ورشة داخلية في توظيف التقنية في التعليم.</li></ul></div>
  </div>
- <h3 class="t">مشروعات قادمة</h3>
- <div class="cards">
+ <h3 class="t rv">مشروعات قادمة</h3>
+ <div class="cards rv">
   <div class="card soft"><h4>أبطال القراءة لمدارس أخرى</h4><p>لوحة صدارة لكل مدرسة، ولوحة عامة تجمع المدارس المشاركة.</p></div>
   <div class="card soft"><h4>سلسلة التصاميم التعليمية</h4><p>استكمال تصاميم دروس لغتي الجميلة، مثل الأفعال والحروف الناسخة والمشتقات.</p></div>
   <div class="card soft"><h4>مكتبة الدروس المرئية</h4><p>مقطع قصير لكل درس من دروس الوحدة، يرجع إليه الطالب في أي وقت.</p></div>
  </div>
-</div></section>
-</main>
+</template>
 
-<footer><div class="wrap">
- عبدالرحمن شداد البشري – معلم لغة عربية، ابتدائية الإمام عاصم لتحفيظ القرآن الكريم، قطاع تعليم شقراء · البريد الوزاري: <span dir="ltr">t169039@rb.moe.gov.sa</span> · آخر تحديث: نوفمبر 2026م
-</div></footer>
-
-<dialog id="lb"><button type="button" id="lbx" aria-label="إغلاق">✕</button><img id="lbi" alt=""></dialog>
-
-<script>
-{
-const secs=[["identity","i-id","الهوية المهنية"],["awards","i-award","الإنجازات والتميز"],["innovation","i-screen","الابتكار والإنتاج"],["impact","i-chart","الأثر التعليمي"],["teaching","i-book","الممارسات التدريسية"],["initiatives","i-hand","المبادرات والمشاركات"],["growth","i-cap","التأهيل والتطوير"],["future","i-target","التطلعات"]];
-document.getElementById("nav").innerHTML=secs.map(s=>`<a href="#${s[0]}"><svg><use href="#${s[1]}"/></svg>${s[2]}</a>`).join("");
-
-const career=[
- {y:"2022 – الآن",s:"ابتدائية الإمام عاصم – شقراء",r:["معلم للصف الخامس الابتدائي – عامان","وكيل المدرسة – عام ونصف","معلم للصف السادس الابتدائي – حتى الآن"],now:1},
- {y:"2019 – 2022",s:"ابتدائية عثمان بن عفان – شقراء",r:["معلم للصف الخامس الابتدائي – ثلاثة أعوام"]},
- {y:"2016 – 2019",s:"مدرسة الأخاشيم – شرورة",r:["معلم للمرحلة المتوسطة – عام","معلم للصف الأول الابتدائي – عام","مرشد طلابي – عام"]}];
-document.getElementById("career").innerHTML=career.map(c=>`<div class="job${c.now?" now":""}"><small>${c.y}</small><h3>${c.s}</h3><ul>${c.r.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
-
-const courses=[
- ["«كلنا خبراء» – الترشيح لشهادة خبير مايكروسوفت","مايكروسوفت العربية بالتعاون مع وزارة التعليم","2024م","35"],
- ["إدارة البيئة الصفية","المركز الوطني للتطوير المهني التعليمي","1442هـ","8"],
- ["استراتيجيات تدريس الفهم القرائي","إدارة التعليم بمحافظة شقراء","1442هـ","6"],
- ["الترقيات وضوابط الرخصة المهنية","إدارة التعليم بمحافظة شقراء","1442هـ","6"],
- ["التطوير المهني لمعلمي اللغة العربية","مركز التدريب التربوي بشرورة","1438هـ","6"],
- ["التعلم بالاستقصاء","مركز التدريب التربوي بشرورة","1438هـ","3"],
- ["أبعاد التعلم لمارزانو","كلية العلوم والآداب بشرورة – جامعة نجران","1438هـ","3"]];
-document.getElementById("courses").insertAdjacentHTML("beforeend",courses.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td class="n">${c[2]}</td><td class="n">${c[3]}</td></tr>`).join(""));
-const paths=[["الذكاء الاصطناعي للمعلمين","19/11/2026م"],["بناء تقارير Power BI","11/3/2025م"],["إتقان Microsoft Teams لأي بيئة تعلّم","12/6/2024م"],["أكاديمية المعلم من مايكروسوفت","20/5/2023م"],["أكاديمية مدرّب المعلمين من مايكروسوفت","19/5/2023م"],["تصميم التعلم للقرن الحادي والعشرين","19/5/2023م"]];
-document.getElementById("paths").insertAdjacentHTML("beforeend",paths.map(p=>`<tr><td>${p[0]}</td><td class="n">${p[1]}</td></tr>`).join(""));
-
-const strats=[["التعلم بالمحطات","أربع محطات: القراءة والكتابة، والبصري، والحركي، والسمعي، تتنقل بينها المجموعات."],["التعلم التعاوني وتعليم الأقران","أربع مجموعات ثابتة، يقود كلًّا منها طالب متفوق، ويُوزَّع فيها من يحتاجون إلى دعم."],["التعلم المتمايز","أنشطة مصممة حسب نتائج استبيان أنماط التعلم (VARK)."],["العرض التقديمي من الطلاب","الطالب يشرح لزملائه، مثل عرض المجموعة الشمسية في الأسبوع العالمي للفضاء."],["التعلم باللعب والتنافس","مسابقات تفاعلية على السبورة، وتحديات منصة أبطال القراءة."],["الخرائط الذهنية والمشروعات","منتجات الطلاب في دروس النحو على لوحة «بادلت»."]];
-document.getElementById("strats").innerHTML=strats.map(s=>`<div class="card"><h4>${s[0]}</h4><p>${s[1]}</p></div>`).join("");
-const inits=[["مبادرة «منصة أبطال القراءة»","مبادرة تطويرية في مجال نواتج التعلم، موثّقة ببطاقة مبادرة لعام 1447هـ، ونالت اهتمام إدارة التعليم."],["مسابقة «درع المعرفة»","مسابقة رقمية في الأمن السيبراني من 30 سؤالًا، نفّذتها مع طلاب الصفين الرابع والخامس بالتعاون مع رائد النشاط."],["الأسبوع العالمي للفضاء","تفعيل صفي قدّم فيه الطلاب عروضًا عن المجموعة الشمسية، وأُطلع أولياء الأمور عليه."],["اليوم الوطني الـ96","مسابقة تفاعلية للصف الخامس عن تاريخ المملكة وقيمها."],["اجتماع أولياء الأمور","حضور الاجتماع والتواصل بعده مع أولياء الأمور الحاضرين."],["مجموعة تواصل المادة","مجموعة خاصة بمادتي مع أولياء الأمور، أشارك فيها الدروس والتقارير والنشاطات."]];
-document.getElementById("inits").innerHTML=inits.map(s=>`<div class="card"><h4>${s[0]}</h4><p>${s[1]}</p></div>`).join("");
-
-const blobOf=async p=>{const r=await fetch(p);if(!r.ok)throw new Error(p);return URL.createObjectURL(await r.blob())};
-const setImg=async el=>{try{el.src=await blobOf(el.dataset.src)}catch(_){el.src=el.dataset.src}};
-const lazy=new IntersectionObserver(es=>{for(const en of es){if(!en.isIntersecting)continue;const el=en.target;lazy.unobserve(el);
- if(el.tagName==="IMG")setImg(el);else blobOf(el.dataset.poster).then(u=>{el.poster=u}).catch(()=>{el.poster=el.dataset.poster})}},{rootMargin:"600px 0px"});
-document.querySelectorAll("img[data-src],video[data-poster]").forEach(el=>lazy.observe(el));
-document.querySelectorAll("video[data-src]").forEach(v=>{let busy=false;const cap=v.closest("figure").querySelector("figcaption");const t=cap.textContent;
- const load=async()=>{if(v.getAttribute("src")||busy)return;busy=true;cap.textContent="جارٍ تحميل المقطع…";try{v.src=await blobOf(v.dataset.src)}catch(_){v.src=v.dataset.src}cap.textContent=t;v.play().catch(()=>{})};
- v.addEventListener("play",load);v.addEventListener("pointerdown",load)});
-
-const lb=document.getElementById("lb"),lbi=document.getElementById("lbi");
-document.addEventListener("click",e=>{const im=e.target.closest("figure img");if(!im||!im.src)return;lbi.src=im.src;lbi.alt=im.alt;try{lb.showModal()}catch(_){}});
-document.getElementById("lbx").addEventListener("click",()=>lb.close());
-lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
-
-const links=[...document.querySelectorAll("#nav a")];
-const io=new IntersectionObserver(es=>{for(const en of es){if(en.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+en.target.id))}}},{rootMargin:"-40% 0px -55% 0px"});
-document.querySelectorAll("main section").forEach(s=>io.observe(s));
-}
-</script>
 <script>
 {
 const H="01d852f24388647454fb66bc925e9992c841637b02f3107cd00be719ee867334",g=document.getElementById("gate");
 const sha=async t=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,"0")).join("");
-const open_=()=>{g.remove();document.body.classList.remove("locked")};
-try{if(sessionStorage.getItem("pf-ok")===H)open_()}catch(_){}
+const open_=()=>{g.remove();document.body.classList.remove("locked");count()};
+try{if(sessionStorage.getItem("pf-ok")===H)setTimeout(open_,0)}catch(_){}
 document.getElementById("gf").addEventListener("submit",async e=>{e.preventDefault();const v=document.getElementById("gp").value.trim();
  if(await sha(v)===H){try{sessionStorage.setItem("pf-ok",H)}catch(_){}open_()}else{document.getElementById("ge").textContent="كلمة المرور غير صحيحة"}});
+
+const S=[
+ ["identity","i-id","الهوية المهنية","من أنا، ومسيرتي، وما أؤمن به في التعليم"],
+ ["awards","i-award","الإنجازات والتميز","اعتمادات مهنية نوعية من مايكروسوفت"],
+ ["innovation","i-screen","الابتكار والإنتاج","منصة ومقاطع ومسابقات من إعدادي"],
+ ["impact","i-chart","الأثر التعليمي","ما تغيّر عند طلابي بالأرقام"],
+ ["teaching","i-book","الممارسات التدريسية","استراتيجيات تجعل الطالب محور الحصة"],
+ ["initiatives","i-hand","المبادرات والمشاركات","مبادرات ومشاركات وشراكة مع أولياء الأمور"],
+ ["growth","i-cap","التأهيل والتطوير","المؤهل والرخصة والبرامج التدريبية"],
+ ["future","i-target","التطلعات المستقبلية","وقفة مع الذات وخطة للعام القادم"]];
+const no=i=>String(i+1).padStart(2,"0");
+
+document.getElementById("tiles").insertAdjacentHTML("beforeend",S.map((s,i)=>`<a class="tile rv" href="#${s[0]}"><span class="no">${no(i)}</span><span class="ic"><svg><use href="#${s[1]}"/></svg></span><h3>${s[2]}</h3><p>${s[3]}</p><i>افتح القسم ←</i></a>`).join(""));
+document.getElementById("dots").innerHTML=S.map((s,i)=>`<a href="#${s[0]}" title="${s[2]}">${no(i)}</a>`).join("");
+
+// logo if present
+const lg=new Image();lg.onload=()=>{const m=document.getElementById("mark");m.innerHTML="";lg.alt="شعار عبدالرحمن البشري";m.appendChild(lg)};lg.src="img/logo.png";
+
+// counters
+const count=()=>document.querySelectorAll("[data-to]").forEach(b=>{const to=+b.dataset.to,d=+(b.dataset.d||0),suf=b.dataset.suf||"";
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches){b.textContent=to.toFixed(d)+suf;return}
+ const t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/1400),e=1-(1-p)**3;b.textContent=(to*e).toFixed(d)+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+
+// data tables
+const courses=[["«كلنا خبراء» – الترشيح لشهادة خبير مايكروسوفت","مايكروسوفت العربية بالتعاون مع وزارة التعليم","2024م","35"],["إدارة البيئة الصفية","المركز الوطني للتطوير المهني التعليمي","1442هـ","8"],["استراتيجيات تدريس الفهم القرائي","إدارة التعليم بمحافظة شقراء","1442هـ","6"],["الترقيات وضوابط الرخصة المهنية","إدارة التعليم بمحافظة شقراء","1442هـ","6"],["التطوير المهني لمعلمي اللغة العربية","مركز التدريب التربوي بشرورة","1438هـ","6"],["التعلم بالاستقصاء","مركز التدريب التربوي بشرورة","1438هـ","3"],["أبعاد التعلم لمارزانو","كلية العلوم والآداب بشرورة – جامعة نجران","1438هـ","3"]];
+const paths=[["الذكاء الاصطناعي للمعلمين","19/11/2026م"],["بناء تقارير Power BI","11/3/2025م"],["إتقان Microsoft Teams لأي بيئة تعلّم","12/6/2024م"],["أكاديمية المعلم من مايكروسوفت","20/5/2023م"],["أكاديمية مدرّب المعلمين من مايكروسوفت","19/5/2023م"],["تصميم التعلم للقرن الحادي والعشرين","19/5/2023م"]];
+const strats=[["التعلم بالمحطات","أربع محطات: القراءة والكتابة، والبصري، والحركي، والسمعي، تتنقل بينها المجموعات."],["التعلم التعاوني وتعليم الأقران","أربع مجموعات ثابتة، يقود كلًّا منها طالب متفوق، ويُوزَّع فيها من يحتاجون إلى دعم."],["التعلم المتمايز","أنشطة مصممة حسب نتائج استبيان أنماط التعلم (VARK)."],["العرض التقديمي من الطلاب","الطالب يشرح لزملائه، مثل عرض المجموعة الشمسية في الأسبوع العالمي للفضاء."],["التعلم باللعب والتنافس","مسابقات تفاعلية على السبورة، وتحديات منصة أبطال القراءة."],["الخرائط الذهنية والمشروعات","منتجات الطلاب في دروس النحو على لوحة «بادلت»."]];
+const inits=[["مبادرة «منصة أبطال القراءة»","مبادرة تطويرية في مجال نواتج التعلم، موثّقة ببطاقة مبادرة لعام 1447هـ، ونالت اهتمام إدارة التعليم."],["مسابقة «درع المعرفة»","مسابقة رقمية في الأمن السيبراني من 30 سؤالًا، نفّذتها مع طلاب الصفين الرابع والخامس بالتعاون مع رائد النشاط."],["الأسبوع العالمي للفضاء","تفعيل صفي قدّم فيه الطلاب عروضًا عن المجموعة الشمسية، وأُطلع أولياء الأمور عليه."],["اليوم الوطني الـ96","مسابقة تفاعلية للصف الخامس عن تاريخ المملكة وقيمها."],["اجتماع أولياء الأمور","حضور الاجتماع والتواصل بعده مع أولياء الأمور الحاضرين."],["مجموعة تواصل المادة","مجموعة خاصة بمادتي مع أولياء الأمور، أشارك فيها الدروس والتقارير والنشاطات."]];
+const fill=root=>{
+ const c=root.querySelector("#courses");if(c)c.insertAdjacentHTML("beforeend",courses.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td></tr>`).join(""));
+ const p=root.querySelector("#paths");if(p)p.insertAdjacentHTML("beforeend",paths.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td></tr>`).join(""));
+ const s=root.querySelector("#strats");if(s)s.innerHTML=strats.map(r=>`<div class="card"><h4>${r[0]}</h4><p>${r[1]}</p></div>`).join("");
+ const n=root.querySelector("#inits");if(n)n.innerHTML=inits.map(r=>`<div class="card"><h4>${r[0]}</h4><p>${r[1]}</p></div>`).join("");
+ root.querySelectorAll("[data-car]").forEach(car=>{const tr=car.querySelector(".track");if(tr.children.length<2)return;
+  car.insertAdjacentHTML("beforeend",`<div class="nav2"><button type="button" aria-label="السابق"><svg><use href="#i-r"/></svg></button><button type="button" aria-label="التالي"><svg><use href="#i-l"/></svg></button></div>`);
+  const [pv,nx]=car.querySelectorAll(".nav2 button");const by=d=>tr.scrollBy({left:d*tr.clientWidth*.8,behavior:"smooth"});
+  pv.addEventListener("click",()=>by(1));nx.addEventListener("click",()=>by(-1))});
+};
+
+// reveal
+const ro=new IntersectionObserver(es=>{for(const en of es){if(!en.isIntersecting)continue;en.target.classList.add("in");ro.unobserve(en.target);
+ en.target.querySelectorAll(".ba i").forEach(i=>i.style.width=i.dataset.w+"%")}},{rootMargin:"0px 0px -8% 0px"});
+const watch=root=>{root.querySelectorAll(".rv").forEach(el=>ro.observe(el));setTimeout(()=>root.querySelectorAll(".rv:not(.in)").forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight*1.1){el.classList.add("in");el.querySelectorAll(".ba i").forEach(i=>i.style.width=i.dataset.w+"%")}}),900)};
+
+// router
+const home=document.getElementById("v-home"),ch=document.getElementById("v-ch"),body=document.getElementById("chBody");
+const route=()=>{const id=location.hash.slice(1);const i=S.findIndex(s=>s[0]===id);
+ if(i<0){ch.classList.remove("on");home.classList.add("on");watch(home);return}
+ const s=S[i];home.classList.remove("on");
+ document.getElementById("chIc").innerHTML=`<use href="#${s[1]}"/>`;document.getElementById("chNo").textContent="القسم "+no(i);
+ document.getElementById("chT").textContent=s[2];document.getElementById("chS").textContent=s[3];
+ body.innerHTML="";body.appendChild(document.getElementById("c-"+s[0]).content.cloneNode(true));fill(body);
+ document.querySelectorAll("#dots a").forEach((a,k)=>a.classList.toggle("on",k===i));
+ const pr=S[i-1],nx=S[i+1];
+ document.getElementById("pn").innerHTML=(pr?`<a href="#${pr[0]}"><small>السابق</small><b>${pr[2]}</b></a>`:`<a href="#home"><small>السابق</small><b>الرئيسية</b></a>`)+(nx?`<a class="nx" href="#${nx[0]}"><small>التالي</small><b>${nx[2]}</b></a>`:`<a class="nx" href="#home"><small>التالي</small><b>الرئيسية</b></a>`);
+ ch.classList.remove("on");void ch.offsetWidth;ch.classList.add("on");window.scrollTo(0,0);watch(ch)};
+addEventListener("hashchange",route);route();
+
+// lightbox
+const lb=document.getElementById("lb"),lbi=document.getElementById("lbi"),lbc=document.getElementById("lbc");let set=[],at=0;
+const show=k=>{at=(k+set.length)%set.length;const im=set[at];lbi.src=im.src;lbi.alt=im.alt;lbc.textContent=im.closest("figure")?.querySelector("figcaption")?.textContent||""};
+document.addEventListener("click",e=>{const im=e.target.closest("figure img");if(!im)return;const box=im.closest("[data-car]")||im.closest("figure");set=[...box.querySelectorAll("img")];show(set.indexOf(im));try{lb.showModal()}catch(_){}});
+lb.querySelector(".x").addEventListener("click",()=>lb.close());
+lb.querySelector(".pv").addEventListener("click",()=>show(at-1));
+lb.querySelector(".nx2").addEventListener("click",()=>show(at+1));
+lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
+addEventListener("keydown",e=>{if(!lb.open)return;if(e.key==="ArrowLeft")show(at+1);if(e.key==="ArrowRight")show(at-1)});
+let x0=null;lbi.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
+lbi.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(at+(dx>0?1:-1));x0=null});
 }
 </script>
 </body>
