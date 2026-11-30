@@ -167,6 +167,12 @@ figcaption{padding:var(--s2) var(--s3);font-size:var(--fs-xs);color:var(--mute);
 .vids figure{margin:0;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:#000}
 .vids video{width:100%;aspect-ratio:9/16;display:block;background:#000}
 .vids figcaption{background:var(--card)}
+.dsg{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s3);max-width:340px;margin-inline:auto}
+.dsg figure{margin:0;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.dsg img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;cursor:zoom-in;background:var(--soft)}
+.dsg figcaption{flex:1}
+.dsg .btns{margin:0;padding:0 var(--s3) var(--s3)}
+.dsg .btn{width:100%;justify-content:center}
 .big{font:600 clamp(40px,6vw,56px)/1.05 "Readex Pro",sans-serif;color:var(--acc);font-variant-numeric:tabular-nums}
 .ba{display:grid;gap:var(--s2);margin:var(--s4) 0}
 .ba div{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s1);font-size:var(--fs-sm)}
@@ -221,6 +227,7 @@ body.locked{overflow:hidden}
 @media(min-width:600px){
  .track figure{flex-basis:46%}.track figure.w{flex-basis:62%}
  .vids{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}
+ .dsg{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}
  .badges{grid-template-columns:repeat(3,minmax(0,1fr))}
  .pn{grid-template-columns:1fr 1fr}
  .ba div{grid-template-columns:7.5em minmax(0,1fr);align-items:center;gap:var(--s3)}
@@ -388,6 +395,13 @@ body.locked{overflow:hidden}
   <figure><video controls preload="metadata" playsinline poster="img/poster-talkhis.jpg" src="talkhis.mp4"></video><figcaption>لغتي الجميلة – التلخيص</figcaption></figure>
   <figure><video controls preload="metadata" playsinline poster="img/poster-manatiq.jpg" src="manatiq.mp4"></video><figcaption>الدراسات الاجتماعية – المناطق الإدارية (الصف الخامس)</figcaption></figure>
  </div>
+ <h3 class="t rv">تصاميم دروس لغتي الجميلة</h3>
+ <p class="note rv" style="margin-top:-6px">تصاميم تعليمية من إعدادي لدروس الصف السادس، تلخّص القاعدة بمثال توضيحي، ويصل الطالب منها إلى ملف الدرس برمز QR أو بزر «افتح الدرس».</p>
+ <div class="dsg rv" data-gal>
+  <figure><img src="img/design-afal.jpg" alt="تصميم درس الأفعال الناسخة" loading="lazy"><figcaption>الوظيفة النحوية – الأفعال الناسخة</figcaption><div class="btns"><a class="btn" href="https://drive.google.com/file/d/1up9i7AJzG18V235QtCix_pPYWnhV73jx/view?usp=sharing" target="_blank" rel="noopener">افتح الدرس<svg><use href="#i-out"/></svg></a></div></figure>
+  <figure><img src="img/design-huruf.jpg" alt="تصميم درس الحروف الناسخة" loading="lazy"><figcaption>الوظيفة النحوية – الحروف الناسخة</figcaption><div class="btns"><a class="btn" href="https://drive.google.com/file/d/1gfzGRCQw_2vJXsyqBP2otcLXFWwNoMSN/view?usp=sharing" target="_blank" rel="noopener">افتح الدرس<svg><use href="#i-out"/></svg></a></div></figure>
+  <figure><img src="img/design-mushtaqqat.jpg" alt="تصميم درس المشتقات" loading="lazy"><figcaption>الصنف اللغوي – المشتقات: اسم الفاعل واسم المفعول</figcaption><div class="btns"><a class="btn" href="https://drive.google.com/file/d/1IPzoItIMTw2PK8npkAXCma2oAzX1U-8q/view?usp=sharing" target="_blank" rel="noopener">افتح الدرس<svg><use href="#i-out"/></svg></a></div></figure>
+ </div>
  <div class="cards rv" style="margin-top:22px">
   <div class="card"><h4>مسابقة اليوم الوطني الـ96</h4><p>30 سؤالًا تفاعليًّا على السبورة، يتنافس فيها فريقان من طلاب الصف الخامس، ولكل فريق ثلاث وسائل مساعدة.</p></div>
   <div class="card"><h4>توظيف الذكاء الاصطناعي</h4><p>أستعين بأدواته في بناء المنصة والمسابقات والمقاطع، وأراجع المحتوى وأدققه قبل تقديمه للطلاب.</p></div>
@@ -491,7 +505,7 @@ body.locked{overflow:hidden}
  <h3 class="t rv">مشروعات قادمة</h3>
  <div class="cards rv">
   <div class="card soft"><h4>أبطال القراءة لمدارس أخرى</h4><p>لوحة صدارة لكل مدرسة، ولوحة عامة تجمع المدارس المشاركة.</p></div>
-  <div class="card soft"><h4>سلسلة التصاميم التعليمية</h4><p>استكمال تصاميم دروس لغتي الجميلة، مثل الأفعال والحروف الناسخة والمشتقات.</p></div>
+  <div class="card soft"><h4>سلسلة التصاميم التعليمية</h4><p>استكمال تصاميم بقية دروس لغتي الجميلة على نمط تصاميم الأفعال والحروف الناسخة والمشتقات.</p></div>
   <div class="card soft"><h4>مكتبة الدروس المرئية</h4><p>مقطع قصير لكل درس من دروس الوحدة، يرجع إليه الطالب في أي وقت.</p></div>
  </div>
 </template>
@@ -563,7 +577,7 @@ addEventListener("hashchange",route);route();
 // lightbox
 const lb=document.getElementById("lb"),lbi=document.getElementById("lbi"),lbc=document.getElementById("lbc");let set=[],at=0;
 const show=k=>{at=(k+set.length)%set.length;const im=set[at];lbi.src=im.src;lbi.alt=im.alt;lbc.textContent=im.closest("figure")?.querySelector("figcaption")?.textContent||""};
-document.addEventListener("click",e=>{const im=e.target.closest("figure img");if(!im)return;const box=im.closest("[data-car]")||im.closest("figure");set=[...box.querySelectorAll("img")];show(set.indexOf(im));try{lb.showModal()}catch(_){}});
+document.addEventListener("click",e=>{const im=e.target.closest("figure img");if(!im)return;const box=im.closest("[data-car],[data-gal]")||im.closest("figure");set=[...box.querySelectorAll("img")];show(set.indexOf(im));try{lb.showModal()}catch(_){}});
 lb.querySelector(".x").addEventListener("click",()=>lb.close());
 lb.querySelector(".pv").addEventListener("click",()=>show(at-1));
 lb.querySelector(".nx2").addEventListener("click",()=>show(at+1));
