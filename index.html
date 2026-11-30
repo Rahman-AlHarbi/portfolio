@@ -50,7 +50,9 @@ button{font:inherit}
 .htop .moe{height:44px;width:auto;filter:brightness(0) invert(1);opacity:.95}
 .htop .me{height:46px;width:auto;opacity:.95}
 .wm{position:absolute;left:var(--gut);bottom:var(--s6);height:min(62%,360px);width:auto;opacity:.05;pointer-events:none;z-index:-1}
-.hbody{max-width:720px;padding-block:var(--s8) var(--s6)}
+.hbody{display:grid;gap:var(--s5);padding-block:var(--s6) var(--s6)}
+.hbody>div{max-width:720px}
+.pf{order:-1;width:96px;height:96px;object-fit:cover;object-position:50% 18%;border-radius:var(--r-lg);border:1px solid rgba(255,255,255,.22);box-shadow:0 8px 24px rgba(0,0,0,.18);background:#d9d2c3}
 .kick{display:inline-block;font-size:var(--fs-xs);font-weight:600;color:var(--on-band2);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:2px var(--s3)}
 .hero h1{font-size:var(--fs-name);line-height:1.15;letter-spacing:-.005em;margin:var(--s3) 0 var(--s2)}
 .role{display:block;font:600 clamp(16px,1.9vw,19px)/1.4 "Readex Pro",sans-serif;color:#e8f4f1;margin-bottom:var(--s2)}
@@ -220,7 +222,9 @@ body.locked{overflow:hidden}
 }
 @media(min-width:768px){
  .htop{padding-top:var(--s5)}.htop .moe{height:50px}.htop .me{height:52px}
- .hbody{padding-block:var(--s12) var(--s8)}
+ .hbody{padding-block:var(--s10) var(--s8);grid-template-columns:minmax(0,1fr) clamp(220px,24vw,280px);align-items:center;gap:var(--s10)}
+ .pf{order:0;width:100%;height:auto;aspect-ratio:4/5;object-position:50% 0}
+ .wm{display:none}
  .stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:var(--s10)}
  .stat{padding:var(--s5)}
  .career{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -270,7 +274,7 @@ body.locked{overflow:hidden}
      <span class="role">معلم لغة عربية</span>
      <p class="bio-l">أحد عشر عامًا دراسيًا بين التدريس والإرشاد الطلابي والقيادة المدرسية. خبير مايكروسوفت للتعلم الإبداعي، ومطوّر منصة «أبطال القراءة».</p>
      <a class="cta" href="#identity">استعرض الملف<svg><use href="#i-l"/></svg></a>
-    </div>
+    </div><img class="pf" src="img/me.jpg" alt="عبدالرحمن شداد البشري" width="640" height="800">
    </div>
    <div class="stats">
     <div class="stat"><b><span data-to="11">0</span></b><span>عامًا دراسيًا في التعليم</span></div>
