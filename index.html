@@ -563,11 +563,15 @@ body.locked{overflow:hidden}
 const H="01d852f24388647454fb66bc925e9992c841637b02f3107cd00be719ee867334",g=document.getElementById("gate");
 const sha=async t=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,"0")).join("");
 const open_=()=>{g.remove();document.body.classList.remove("locked");count()};
-const PAUSED=true; /* إيقاف مؤقت: غيّرها إلى false لإعادة فتح الملف */
-if(PAUSED){document.title="404";g.className="paused";g.innerHTML='<p class="gpause">عذرًا، الصفحة التي تحاول الوصول إليها غير موجودة.</p>';try{sessionStorage.removeItem("pf-ok")}catch(_){}}
-else{try{if(sessionStorage.getItem("pf-ok")===H)setTimeout(open_,0)}catch(_){}}
-if(!PAUSED)document.getElementById("gf").addEventListener("submit",async e=>{e.preventDefault();const v=document.getElementById("gp").value.trim();
- if(await sha(v)===H){try{sessionStorage.setItem("pf-ok",H)}catch(_){}open_()}else{document.getElementById("ge").textContent="كلمة المرور غير صحيحة"}});
+const PAUSED=true; /* إيقاف مؤقت للعامة: غيّرها إلى false لإعادة فتح الملف */
+const PK="d2950eaa24928dcf56047bb0276f9ebffbfdc321c572f810e6798c1a8911cb96"; /* بصمة الرابط الخاص بالمعلم */
+const normal_=()=>{try{if(sessionStorage.getItem("pf-ok")===H)setTimeout(open_,0)}catch(_){}
+ document.getElementById("gf").addEventListener("submit",async e=>{e.preventDefault();const v=document.getElementById("gp").value.trim();
+ if(await sha(v)===H){try{sessionStorage.setItem("pf-ok",H)}catch(_){}open_()}else{document.getElementById("ge").textContent="كلمة المرور غير صحيحة"}})};
+const pause_=()=>{document.title="404";g.className="paused";g.innerHTML='<p class="gpause">عذرًا، الصفحة التي تحاول الوصول إليها غير موجودة.</p>';try{sessionStorage.removeItem("pf-ok")}catch(_){}};
+if(!PAUSED)normal_();
+else{g.style.visibility="hidden";const q=location.search.slice(1);
+ (q?sha(q).catch(()=>""):Promise.resolve("")).then(h=>{g.style.visibility="";if(h===PK)normal_();else pause_()})}
 
 const S=[
  ["identity","i-id","الهوية المهنية","مسيرتي ورؤيتي التعليمية"],
