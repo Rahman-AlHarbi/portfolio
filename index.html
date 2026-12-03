@@ -252,7 +252,7 @@ body.locked{overflow:hidden}
  .vids{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}
  .dsg{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}
  .docs{grid-template-columns:repeat(4,minmax(0,1fr))}
- .badges{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .badges{grid-template-columns:repeat(3,minmax(0,1fr))}
  .pn{grid-template-columns:1fr 1fr}
  .ba div{grid-template-columns:7.5em minmax(0,1fr);align-items:center;gap:var(--s3)}
 }
@@ -387,6 +387,7 @@ body.locked{overflow:hidden}
   <div class="badge"><img src="img/b-explorer.png" alt="شارة Microsoft Elevate Educator Explorer"><h4>Microsoft Elevate Educator</h4><p>Explorer · صدرت في 19/11/2026م</p></div>
   <div class="badge"><img src="img/b-gemini.png" alt="شارة معلم معتمد من Gemini"><h4>معلم معتمد من Gemini</h4><p>صدرت في 2/12/2026م · صالحة حتى 2029م</p></div>
   <div class="badge"><img src="img/b-canva.png" alt="شارة Canva Teacher Essentials"><h4>Canva Teacher Essentials</h4><p>Canva Design School · صدرت في 2/12/2026م</p></div>
+  <div class="badge"><img src="img/b-ibm.png" alt="شارة AI Literacy من IBM SkillsBuild"><h4>AI Literacy – الإلمام بالذكاء الاصطناعي</h4><p>IBM SkillsBuild · صدرت في 3/12/2026م</p></div>
  </div>
  <div class="btns rv"><a class="btn" href="https://www.credly.com/users/abdulrahman-alharbi.9723890e" target="_blank" rel="noopener">التحقق من الشارات على Credly<svg><use href="#i-out"/></svg></a><a class="btn o" href="https://www.credential.net/4d90b484-f5a3-4cd2-881d-aa02bbeef75f" target="_blank" rel="noopener">التحقق من شهادة Gemini<svg><use href="#i-out"/></svg></a><a class="btn o" href="https://www.canva.com/design-school/certification-award/01ba1f45-84fc-4815-80d1-ff8cd71ddf28" target="_blank" rel="noopener">التحقق من شهادة Canva<svg><use href="#i-out"/></svg></a></div>
  <h3 class="t rv">الشهادات</h3>
@@ -394,6 +395,7 @@ body.locked{overflow:hidden}
   <div class="track">
    <figure class="w"><img src="img/cert-gemini.jpg" alt="شهادة معلم معتمد من Gemini" loading="lazy"><figcaption>شهادة معلم معتمد من Gemini – Google for Education، 2/12/2026م</figcaption></figure>
    <figure class="w"><img src="img/cert-canva.jpg?v=2" alt="شهادة Canva Teacher Essentials" loading="lazy"><figcaption>شهادة Canva Teacher Essentials – Canva Design School، 2/12/2026م</figcaption></figure>
+   <figure class="w"><img src="img/cert-ibm.jpg" alt="شهادة AI Literacy من IBM SkillsBuild" loading="lazy"><figcaption>شهادة AI Literacy – IBM SkillsBuild، 3/12/2026م</figcaption></figure>
    <figure class="w"><img src="img/cert-mie2324.jpg" alt="شهادة خبير مايكروسوفت 2023-2024" loading="lazy"><figcaption>شهادة خبير مايكروسوفت 2023-2024</figcaption></figure>
    <figure class="w"><img src="img/cert-mie2425.jpg" alt="شهادة خبير مايكروسوفت 2024-2025" loading="lazy"><figcaption>شهادة خبير مايكروسوفت 2024-2025</figcaption></figure>
    <figure class="w"><img src="img/cert-kulluna.jpg" alt="شهادة كلنا خبراء" loading="lazy"><figcaption>«كلنا خبراء»: برنامج الترشيح لخبير مايكروسوفت، 35 ساعة</figcaption></figure>
@@ -583,7 +585,7 @@ const count=()=>document.querySelectorAll("[data-to]").forEach(b=>{const to=+b.d
  const t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/1400),e=1-(1-p)**3;b.textContent=(to*e).toFixed(d)+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
 
 // data tables
-const courses=[["معلم معتمد من Gemini – اختبار الاعتماد","Google for Education","2/12/2026م","—"],["Teacher Essentials – أساسيات المعلم","Canva Design School","2/12/2026م","1"],["«كلنا خبراء» – الترشيح لشهادة خبير مايكروسوفت","مايكروسوفت العربية بالتعاون مع وزارة التعليم","2024م","35"],["إدارة البيئة الصفية","المركز الوطني للتطوير المهني التعليمي","1442هـ","8"],["استراتيجيات تدريس الفهم القرائي","إدارة التعليم بمحافظة شقراء","1442هـ","6"],["الترقيات وضوابط الرخصة المهنية","إدارة التعليم بمحافظة شقراء","1442هـ","6"],["التطوير المهني لمعلمي اللغة العربية","مركز التدريب التربوي بشرورة","1438هـ","6"],["التعلم بالاستقصاء","مركز التدريب التربوي بشرورة","1438هـ","3"],["أبعاد التعلم لمارزانو","كلية العلوم والآداب بشرورة – جامعة نجران","1438هـ","3"]];
+const courses=[["AI Literacy – الإلمام بالذكاء الاصطناعي","IBM SkillsBuild","3/12/2026م","4"],["معلم معتمد من Gemini – اختبار الاعتماد","Google for Education","2/12/2026م","—"],["Teacher Essentials – أساسيات المعلم","Canva Design School","2/12/2026م","1"],["«كلنا خبراء» – الترشيح لشهادة خبير مايكروسوفت","مايكروسوفت العربية بالتعاون مع وزارة التعليم","2024م","35"],["إدارة البيئة الصفية","المركز الوطني للتطوير المهني التعليمي","1442هـ","8"],["استراتيجيات تدريس الفهم القرائي","إدارة التعليم بمحافظة شقراء","1442هـ","6"],["الترقيات وضوابط الرخصة المهنية","إدارة التعليم بمحافظة شقراء","1442هـ","6"],["التطوير المهني لمعلمي اللغة العربية","مركز التدريب التربوي بشرورة","1438هـ","6"],["التعلم بالاستقصاء","مركز التدريب التربوي بشرورة","1438هـ","3"],["أبعاد التعلم لمارزانو","كلية العلوم والآداب بشرورة – جامعة نجران","1438هـ","3"]];
 const paths=[["الذكاء الاصطناعي للمعلمين","19/11/2026م"],["بناء تقارير Power BI","11/3/2025م"],["إتقان Microsoft Teams لأي بيئة تعلّم","12/6/2024م"],["أكاديمية المعلم من مايكروسوفت","20/5/2023م"],["أكاديمية مدرّب المعلمين من مايكروسوفت","19/5/2023م"],["تصميم التعلم للقرن الحادي والعشرين","19/5/2023م"]];
 const strats=[["التعلم بالمحطات","أربع محطات: القراءة والكتابة، والبصري، والحركي، والسمعي، تتنقل بينها المجموعات."],["التعلم التعاوني وتعليم الأقران","أربع مجموعات ثابتة، يقود كلًّا منها طالب متفوق، ويُوزَّع فيها من يحتاجون إلى دعم."],["التعلم المتمايز","أنشطة مصممة حسب نتائج استبيان أنماط التعلم (VARK)."],["العرض التقديمي من الطلاب","الطالب يشرح لزملائه، مثل عرض المجموعة الشمسية في الأسبوع العالمي للفضاء."],["التعلم باللعب والتنافس","مسابقات تفاعلية على السبورة، وتحديات منصة أبطال القراءة."],["الخرائط الذهنية والمشروعات","منتجات الطلاب في دروس النحو على لوحة «بادلت»."]];
 const inits=[["مبادرة «منصة أبطال القراءة»","مبادرة تطويرية في مجال نواتج التعلم، موثّقة ببطاقة مبادرة لعام 1447هـ، ونالت اهتمام إدارة التعليم."],["مسابقة «درع المعرفة»","مسابقة رقمية في الأمن السيبراني من 30 سؤالًا، نفّذتها مع طلاب الصفين الرابع والخامس بالتعاون مع رائد النشاط."],["الأسبوع العالمي للفضاء","تفعيل صفي قدّم فيه الطلاب عروضًا عن المجموعة الشمسية، وأُطلع أولياء الأمور عليه."],["اليوم الوطني الـ96","مسابقة تفاعلية للصف الخامس عن تاريخ المملكة وقيمها."],["اجتماع أولياء الأمور","حضور الاجتماع والتواصل بعده مع أولياء الأمور الحاضرين."],["مجموعة تواصل المادة","مجموعة خاصة بمادتي مع أولياء الأمور، أشارك فيها الدروس والتقارير والنشاطات."]];
